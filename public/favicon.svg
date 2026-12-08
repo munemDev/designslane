@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Designslane"><title>Designslane</title>
+  <g transform="translate(0 0) scale(1)">
+    <rect width="48" height="48" rx="13" fill="#196BFF"/>
+    <path fill="#fff" fill-rule="evenodd" d="M12 10h12.5a14 14 0 0 1 0 28H12z M19 17h5.5a7 7 0 0 1 0 14H19z"/>
+    <path fill="none" stroke="#FFB400" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.6 3.4" d="M15.5 13.5h9a10.5 10.5 0 0 1 0 21h-9z"/>
+  </g></svg>

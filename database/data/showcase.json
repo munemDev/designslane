@@ -1,0 +1,378 @@
+{
+ "curated": [
+  "logo-12",
+  "branding-09",
+  "logo-10",
+  "web-06",
+  "logo-05",
+  "branding-10",
+  "logo-06",
+  "branding-11",
+  "branding-01",
+  "logo-11",
+  "branding-12",
+  "web-02"
+ ],
+ "items": [
+  {
+   "id": "logo-01",
+   "category": "logo",
+   "title": "Logo design 01",
+   "image": "/assets/images/showcase/logo-01.webp",
+   "thumb": "/assets/images/showcase/logo-01-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-02",
+   "category": "logo",
+   "title": "Logo design 02",
+   "image": "/assets/images/showcase/logo-02.webp",
+   "thumb": "/assets/images/showcase/logo-02-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-03",
+   "category": "logo",
+   "title": "Logo design 03",
+   "image": "/assets/images/showcase/logo-03.webp",
+   "thumb": "/assets/images/showcase/logo-03-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-04",
+   "category": "logo",
+   "title": "Logo design 04",
+   "image": "/assets/images/showcase/logo-04.webp",
+   "thumb": "/assets/images/showcase/logo-04-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-05",
+   "category": "logo",
+   "title": "Logo design 05",
+   "image": "/assets/images/showcase/logo-05.webp",
+   "thumb": "/assets/images/showcase/logo-05-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 5
+  },
+  {
+   "id": "logo-06",
+   "category": "logo",
+   "title": "Logo design 06",
+   "image": "/assets/images/showcase/logo-06.webp",
+   "thumb": "/assets/images/showcase/logo-06-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 7
+  },
+  {
+   "id": "logo-07",
+   "category": "logo",
+   "title": "Logo design 07",
+   "image": "/assets/images/showcase/logo-07.webp",
+   "thumb": "/assets/images/showcase/logo-07-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-08",
+   "category": "logo",
+   "title": "Logo design 08",
+   "image": "/assets/images/showcase/logo-08.webp",
+   "thumb": "/assets/images/showcase/logo-08-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-09",
+   "category": "logo",
+   "title": "Logo design 09",
+   "image": "/assets/images/showcase/logo-09.webp",
+   "thumb": "/assets/images/showcase/logo-09-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "logo-10",
+   "category": "logo",
+   "title": "Logo design 10",
+   "image": "/assets/images/showcase/logo-10.webp",
+   "thumb": "/assets/images/showcase/logo-10-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 3
+  },
+  {
+   "id": "logo-11",
+   "category": "logo",
+   "title": "Logo design 11",
+   "image": "/assets/images/showcase/logo-11.webp",
+   "thumb": "/assets/images/showcase/logo-11-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 10
+  },
+  {
+   "id": "logo-12",
+   "category": "logo",
+   "title": "Logo design 12",
+   "image": "/assets/images/showcase/logo-12.webp",
+   "thumb": "/assets/images/showcase/logo-12-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 1
+  },
+  {
+   "id": "branding-01",
+   "category": "branding",
+   "title": "Brand identity 01",
+   "image": "/assets/images/showcase/branding-01.webp",
+   "thumb": "/assets/images/showcase/branding-01-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "featured": 9
+  },
+  {
+   "id": "branding-02",
+   "category": "branding",
+   "title": "Brand identity 02",
+   "image": "/assets/images/showcase/branding-02.webp",
+   "thumb": "/assets/images/showcase/branding-02-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-03",
+   "category": "branding",
+   "title": "Brand identity 03",
+   "image": "/assets/images/showcase/branding-03.webp",
+   "thumb": "/assets/images/showcase/branding-03-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-04",
+   "category": "branding",
+   "title": "Brand identity 04",
+   "image": "/assets/images/showcase/branding-04.webp",
+   "thumb": "/assets/images/showcase/branding-04-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-05",
+   "category": "branding",
+   "title": "Brand identity 05",
+   "image": "/assets/images/showcase/branding-05.webp",
+   "thumb": "/assets/images/showcase/branding-05-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-06",
+   "category": "branding",
+   "title": "Brand identity 06",
+   "image": "/assets/images/showcase/branding-06.webp",
+   "thumb": "/assets/images/showcase/branding-06-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-07",
+   "category": "branding",
+   "title": "Brand identity 07",
+   "image": "/assets/images/showcase/branding-07.webp",
+   "thumb": "/assets/images/showcase/branding-07-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-08",
+   "category": "branding",
+   "title": "Brand identity 08",
+   "image": "/assets/images/showcase/branding-08.webp",
+   "thumb": "/assets/images/showcase/branding-08-sm.webp",
+   "width": 1600,
+   "height": 1148
+  },
+  {
+   "id": "branding-09",
+   "category": "branding",
+   "title": "Brand identity 09",
+   "image": "/assets/images/showcase/branding-09.webp",
+   "thumb": "/assets/images/showcase/branding-09-sm.webp",
+   "width": 1052,
+   "height": 1468,
+   "featured": 2
+  },
+  {
+   "id": "branding-10",
+   "category": "branding",
+   "title": "Brand identity 10",
+   "image": "/assets/images/showcase/branding-10.webp",
+   "thumb": "/assets/images/showcase/branding-10-sm.webp",
+   "width": 1052,
+   "height": 1468,
+   "featured": 6
+  },
+  {
+   "id": "branding-11",
+   "category": "branding",
+   "title": "Brand identity 11",
+   "image": "/assets/images/showcase/branding-11.webp",
+   "thumb": "/assets/images/showcase/branding-11-sm.webp",
+   "width": 1052,
+   "height": 1468,
+   "featured": 8
+  },
+  {
+   "id": "branding-12",
+   "category": "branding",
+   "title": "Brand identity 12",
+   "image": "/assets/images/showcase/branding-12.webp",
+   "thumb": "/assets/images/showcase/branding-12-sm.webp",
+   "width": 1052,
+   "height": 1468,
+   "featured": 11
+  },
+  {
+   "id": "web-01",
+   "category": "web",
+   "title": "Website design 01",
+   "image": "/assets/images/showcase/web-01.webp",
+   "thumb": "/assets/images/showcase/web-01-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-01-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-02",
+   "category": "web",
+   "title": "Website design 02",
+   "image": "/assets/images/showcase/web-02.webp",
+   "thumb": "/assets/images/showcase/web-02-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-02-full.webp",
+   "tall": true,
+   "featured": 12
+  },
+  {
+   "id": "web-03",
+   "category": "web",
+   "title": "Website design 03",
+   "image": "/assets/images/showcase/web-03.webp",
+   "thumb": "/assets/images/showcase/web-03-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-03-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-04",
+   "category": "web",
+   "title": "Website design 04",
+   "image": "/assets/images/showcase/web-04.webp",
+   "thumb": "/assets/images/showcase/web-04-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-04-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-05",
+   "category": "web",
+   "title": "Website design 05",
+   "image": "/assets/images/showcase/web-05.webp",
+   "thumb": "/assets/images/showcase/web-05-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-05-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-06",
+   "category": "web",
+   "title": "Website design 06",
+   "image": "/assets/images/showcase/web-06.webp",
+   "thumb": "/assets/images/showcase/web-06-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-06-full.webp",
+   "tall": true,
+   "featured": 4
+  },
+  {
+   "id": "web-07",
+   "category": "web",
+   "title": "Website design 07",
+   "image": "/assets/images/showcase/web-07.webp",
+   "thumb": "/assets/images/showcase/web-07-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-07-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-08",
+   "category": "web",
+   "title": "Website design 08",
+   "image": "/assets/images/showcase/web-08.webp",
+   "thumb": "/assets/images/showcase/web-08-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-08-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-09",
+   "category": "web",
+   "title": "Website design 09",
+   "image": "/assets/images/showcase/web-09.webp",
+   "thumb": "/assets/images/showcase/web-09-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-09-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-10",
+   "category": "web",
+   "title": "Website design 10",
+   "image": "/assets/images/showcase/web-10.webp",
+   "thumb": "/assets/images/showcase/web-10-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-10-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-11",
+   "category": "web",
+   "title": "Website design 11",
+   "image": "/assets/images/showcase/web-11.webp",
+   "thumb": "/assets/images/showcase/web-11-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-11-full.webp",
+   "tall": true
+  },
+  {
+   "id": "web-12",
+   "category": "web",
+   "title": "Website design 12",
+   "image": "/assets/images/showcase/web-12.webp",
+   "thumb": "/assets/images/showcase/web-12-sm.webp",
+   "width": 1600,
+   "height": 1148,
+   "full": "/assets/images/showcase/web-12-full.webp",
+   "tall": true
+  }
+ ]
+}

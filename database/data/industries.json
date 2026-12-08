@@ -1,0 +1,190 @@
+[
+ {
+  "value": "accounting",
+  "label": "Accounting & Finance"
+ },
+ {
+  "value": "adventure",
+  "label": "Adventure & Outdoor"
+ },
+ {
+  "value": "agriculture",
+  "label": "Agriculture & Farming"
+ },
+ {
+  "value": "art",
+  "label": "Art & Photography"
+ },
+ {
+  "value": "attorney",
+  "label": "Attorney & Legal"
+ },
+ {
+  "value": "automotive",
+  "label": "Automotive"
+ },
+ {
+  "value": "aviation",
+  "label": "Aviation & Marine"
+ },
+ {
+  "value": "business",
+  "label": "Business & Consulting"
+ },
+ {
+  "value": "children",
+  "label": "Children"
+ },
+ {
+  "value": "church",
+  "label": "Church & Religious"
+ },
+ {
+  "value": "cleaning",
+  "label": "Cleaning Services"
+ },
+ {
+  "value": "communications",
+  "label": "Communications"
+ },
+ {
+  "value": "community",
+  "label": "Community & Foundations"
+ },
+ {
+  "value": "computer",
+  "label": "Computer & Networking"
+ },
+ {
+  "value": "construction",
+  "label": "Construction"
+ },
+ {
+  "value": "cosmetics",
+  "label": "Cosmetics & Jewelry"
+ },
+ {
+  "value": "dating",
+  "label": "Dating"
+ },
+ {
+  "value": "dental",
+  "label": "Dental"
+ },
+ {
+  "value": "design",
+  "label": "Design & Creative Services"
+ },
+ {
+  "value": "eco",
+  "label": "Eco-Friendly/Green"
+ },
+ {
+  "value": "education",
+  "label": "Education"
+ },
+ {
+  "value": "entertainment",
+  "label": "Entertainment & Media"
+ },
+ {
+  "value": "events",
+  "label": "Events"
+ },
+ {
+  "value": "family",
+  "label": "Family"
+ },
+ {
+  "value": "fashion",
+  "label": "Fashion & Apparel"
+ },
+ {
+  "value": "fitness",
+  "label": "Fitness & Physical Training"
+ },
+ {
+  "value": "food",
+  "label": "Food & Beverages"
+ },
+ {
+  "value": "furniture",
+  "label": "Furniture & Interior"
+ },
+ {
+  "value": "games",
+  "label": "Games"
+ },
+ {
+  "value": "healthcare",
+  "label": "Healthcare & Physician"
+ },
+ {
+  "value": "general",
+  "label": "General"
+ },
+ {
+  "value": "mortgage",
+  "label": "Mortgage & Real Estate"
+ },
+ {
+  "value": "nutrition",
+  "label": "Nutrition & life style"
+ },
+ {
+  "value": "pets",
+  "label": "Pets & Animals"
+ },
+ {
+  "value": "pharmaceutical",
+  "label": "Pharmaceutical & Bio Tech"
+ },
+ {
+  "value": "politics",
+  "label": "Politics"
+ },
+ {
+  "value": "pool",
+  "label": "Pool & Hot Tubs"
+ },
+ {
+  "value": "printing",
+  "label": "Printing & Publishing"
+ },
+ {
+  "value": "restaurant",
+  "label": "Restaurant"
+ },
+ {
+  "value": "retail",
+  "label": "Retail"
+ },
+ {
+  "value": "security",
+  "label": "Security"
+ },
+ {
+  "value": "services",
+  "label": "Services"
+ },
+ {
+  "value": "spa",
+  "label": "Spa & Salon"
+ },
+ {
+  "value": "sports",
+  "label": "Sports"
+ },
+ {
+  "value": "staffing",
+  "label": "Staffing & Recruiting"
+ },
+ {
+  "value": "technology",
+  "label": "Technology"
+ },
+ {
+  "value": "travel",
+  "label": "Travel & Hospitality"
+ }
+]

@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('title', 'Too many requests')
+@section('code', '429')
+@section('heading', 'Please slow down a little.')
+@section('message', 'You’ve sent a lot of requests in a short time. Wait a minute and try again.')

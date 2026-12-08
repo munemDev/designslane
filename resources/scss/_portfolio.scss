@@ -1,0 +1,69 @@
+.filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem;
+    @include media-breakpoint-down(sm) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
+}
+.filter-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.15rem; border-radius: var(--r-pill); border: 1px solid var(--c-line); background: #fff; color: var(--c-text); font-weight: 600; font-size: .9rem; white-space: nowrap; transition: all var(--dur) var(--ease);
+    .count { font-size: .72rem; color: var(--c-muted); font-weight: 500; }
+    &:hover { border-color: var(--c-text); }
+    &.is-active, &[aria-pressed='true'] { background: var(--c-ink); border-color: var(--c-ink); color: #fff; .count { color: var(--c-muted-on-dark); } }
+    .section--dark & { background: transparent; color: #fff; border-color: var(--c-line-dark); &.is-active, &[aria-pressed='true'] { background: #fff; color: var(--c-ink); } }
+}
+
+// Editorial grid: varied tile sizes without JS masonry
+.work-grid { display: grid; gap: clamp(.75rem, 1.4vw, 1.25rem); grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense;
+    @include media-breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
+    @include media-breakpoint-up(xl) { grid-template-columns: repeat(4, 1fr); }
+}
+.work-card { position: relative; margin: 0; border-radius: var(--r-md); overflow: hidden; background: var(--c-sand); aspect-ratio: 1; transition: opacity .4s var(--ease), transform .4s var(--ease);
+    @include media-breakpoint-up(md) {
+        &--wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+        &--tall { grid-row: span 2; aspect-ratio: auto; }
+    }
+    button { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+    button:focus-visible { outline: 3px solid var(--c-primary); outline-offset: -3px; }
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+    &__label { position: absolute; inset: auto .75rem .75rem .75rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .55rem .8rem; border-radius: var(--r-sm); background: rgba(255,255,255,.94); color: var(--c-text); font-size: .8rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: all var(--dur) var(--ease); pointer-events: none; }
+    &:hover, &:focus-within { img { transform: scale(1.06); } .work-card__label { opacity: 1; transform: none; } }
+    @media (hover: none) { .work-card__label { opacity: 1; transform: none; } }
+    &.is-hidden { display: none; }
+    &.is-entering { opacity: 0; transform: scale(.97); }
+}
+.work-web img { object-position: top; }
+.portfolio-more { display: flex; justify-content: center; margin-top: 2.5rem; }
+
+// HOMEPAGE SHOWCASE — masonry columns keep every piece at its natural ratio.
+.showcase-head { display: grid; gap: 0 3rem; align-items: end; margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    .section-head { margin-bottom: 0; }
+    .showcase-filters { margin-bottom: 0; padding: .35rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--c-line); gap: .25rem; justify-self: start; margin-top: 1.5rem;
+        .filter-btn { border-color: transparent; background: transparent; padding: .6rem 1.2rem;
+            &:hover { background: var(--c-paper-2, #f1efe9); }
+            &[aria-pressed='true'] { background: var(--c-ink); color: #fff; }
+        }
+        @include media-breakpoint-down(sm) { margin-inline: 0; padding-inline: .35rem; max-width: 100%; }
+    }
+    @include media-breakpoint-up(lg) { grid-template-columns: 1fr auto; .showcase-filters { margin-top: 0; justify-self: end; } }
+}
+.showcase { columns: 2; column-gap: clamp(.6rem, 1.2vw, 1.1rem);
+    @include media-breakpoint-up(lg) { columns: 3; }
+    @include media-breakpoint-up(xl) { columns: 4; }
+}
+.showcase__item { aspect-ratio: auto; break-inside: avoid; margin: 0 0 clamp(.6rem, 1.2vw, 1.1rem); border-radius: clamp(12px, 1.2vw, 18px); background: var(--c-paper-2, #eee);
+    box-shadow: 0 1px 0 rgba(10, 15, 30, .04), 0 18px 40px -28px rgba(10, 15, 30, .45);
+    button { position: relative; height: auto; }
+    &:hover img, &:focus-within img { transform: scale(1.04); }
+}
+.showcase__overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; padding: clamp(.6rem, 1.2vw, 1rem);
+    background: linear-gradient(180deg, transparent 50%, rgba(8, 12, 24, .72)); opacity: 0; transition: opacity var(--dur) var(--ease); pointer-events: none;
+    .showcase__item:hover &, .showcase__item:focus-within & { opacity: 1; }
+    @media (hover: none) { display: none; }
+}
+.showcase__tag { padding: .3rem .7rem; border-radius: var(--r-pill); background: rgba(255,255,255,.16); backdrop-filter: blur(6px); color: #fff; font-size: .74rem; font-weight: 600; letter-spacing: .04em; }
+.showcase__view { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border-radius: var(--r-pill); background: #fff; color: var(--c-ink); font-size: .8rem; font-weight: 700;
+    transform: translateY(6px); transition: transform .4s var(--ease-out);
+    .showcase__item:hover & { transform: none; }
+}
+
+// Lightbox: long website screenshots scroll inside the frame instead of shrinking.
+.lightbox--tall .lightbox__figure { max-height: 88vh; overflow-y: auto; border-radius: var(--r-md); overscroll-behavior: contain;
+    img { max-height: none; width: 100%; border-radius: 0; }
+    figcaption { position: sticky; bottom: 0; margin: 0; padding: .7rem; background: rgba(8, 12, 24, .85); }
+}

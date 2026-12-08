@@ -1,0 +1,5 @@
+@extends('errors.minimal')
+@section('title', 'Server error')
+@section('code', '500')
+@section('heading', 'Something went wrong on our side.')
+@section('message', 'We’ve been notified. Please try again in a moment — if it keeps happening, email us and we’ll help right away.')

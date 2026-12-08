@@ -1,0 +1,82 @@
+// ---------------------------------------------------------------------------
+// Design tokens. Brand colours are CSS variables so the admin "Brand" settings
+// can override them at runtime (see layouts/app.blade.php <style>).
+// ---------------------------------------------------------------------------
+
+// Bootstrap compile-time overrides
+$primary: #196bff;
+$secondary: #5b6474;
+$dark: #0b1220;
+$light: #f5f4f0;
+$warning: #ffb400;
+$body-color: #141a26;
+$body-bg: #fbfaf7;
+$font-family-sans-serif: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$headings-font-family: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+$headings-font-weight: 700;
+$border-radius: .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+$border-color: #e6e3db;
+$link-decoration: none;
+$enable-shadows: false;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($primary, .18);
+$input-focus-border-color: $primary;
+$accordion-button-focus-box-shadow: none;
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1180px, xxl: 1320px);
+
+:root {
+    --c-primary: #{$primary};
+    --c-primary-rgb: 25, 107, 255;
+    --c-primary-dark: #0b4fd1;
+    --c-accent: #{$warning};
+    --c-ink: #{$dark};
+    --c-ink-2: #141c2c;
+    --c-ink-3: #1d2638;
+    --c-paper: #{$body-bg};
+    --c-paper-2: #{$light};
+    --c-sand: #ece8de;
+    --c-text: #{$body-color};
+    --c-muted: #5b6474;
+    --c-muted-on-dark: #9aa3b5;
+    --c-line: #{$border-color};
+    --c-line-dark: rgba(255, 255, 255, .12);
+    --c-success: #138a5b;
+    --c-danger: #c8323c;
+
+    --f-display: #{$headings-font-family};
+    --f-body: #{$font-family-sans-serif};
+    --f-serif: 'Instrument Serif', Georgia, serif;
+
+    // Fluid type scale (min @360px → max @1440px)
+    --t-xs: .78rem;
+    --t-sm: .9rem;
+    --t-base: clamp(1rem, .96rem + .18vw, 1.0625rem);
+    --t-lg: clamp(1.08rem, 1rem + .4vw, 1.25rem);
+    --t-h4: clamp(1.2rem, 1.1rem + .5vw, 1.45rem);
+    --t-h3: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+    --t-h2: clamp(2rem, 1.4rem + 2.6vw, 3.6rem);
+    --t-h1: clamp(2.6rem, 1.6rem + 4.6vw, 6rem);
+    --t-mega: clamp(3rem, 1.6rem + 6.4vw, 8.5rem);
+
+    // Spacing
+    --s-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+    --s-section-sm: clamp(3rem, 2rem + 4vw, 6rem);
+    --s-gap: clamp(1rem, .7rem + 1.2vw, 2rem);
+
+    --r-sm: 6px;
+    --r-md: 12px;
+    --r-lg: 20px;
+    --r-pill: 999px;
+
+    --sh-sm: 0 1px 2px rgba(11, 18, 32, .06), 0 1px 1px rgba(11, 18, 32, .04);
+    --sh-md: 0 10px 30px -12px rgba(11, 18, 32, .18);
+    --sh-lg: 0 30px 60px -20px rgba(11, 18, 32, .28);
+
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --dur: .35s;
+
+    --header-h: 76px;
+}

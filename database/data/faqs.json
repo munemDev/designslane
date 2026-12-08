@@ -1,0 +1,133 @@
+{
+ "home": [
+  {
+   "q": "How long does a logo design project take?",
+   "a": "Most initial logo concepts are delivered within 3–5 business days . Revision timelines depend on your feedback speed. A complete branding package typically takes 7–10 business days ."
+  },
+  {
+   "q": "Do you provide multiple logo concepts?",
+   "a": "Yes. Every project includes multiple custom-made logo concepts , giving you several creative directions to choose from before we refine your selected style."
+  },
+  {
+   "q": "Will I receive all final files after the project?",
+   "a": "Absolutely. You’ll receive a complete set of final deliverables including AI, PDF, EPS, SVG, PNG, and JPG – ready for printing, digital use, and all branding needs."
+  },
+  {
+   "q": "Do you design websites?",
+   "a": "Yes. We create modern, mobile-responsive, SEO-ready websites tailored to your business— including landing pages, corporate sites, eCommerce layouts, and WordPress development."
+  },
+  {
+   "q": "Can you work with my existing brand or improve it?",
+   "a": "Yes, we can. Whether you need a logo refresh , a complete brand upgrade, or a website redesign , we enhance your existing identity while keeping its core essence intact."
+  }
+ ],
+ "logo-design": [
+  {
+   "q": "How long does a logo design project take?",
+   "a": "Most logo concepts are delivered within 3–5 business days, and revisions depend on your feedback speed. A complete brand identity usually takes 7–10 days."
+  },
+  {
+   "q": "Do you provide multiple logo concepts?",
+   "a": "Yes. Every package includes multiple unique concepts created from scratch. You choose the one you like, and we refine it until it’s perfect."
+  },
+  {
+   "q": "Will I receive all final files after the project?",
+   "a": "Absolutely. You will receive all essential formats — AI, EPS, PDF, PNG, JPG, and SVG — so you can use your design for web, print, and branding."
+  },
+  {
+   "q": "Do you also design websites?",
+   "a": "Yes. We provide complete website design services including UI/UX, landing pages, and WordPress development, fully responsive on all devices."
+  },
+  {
+   "q": "Can you work with my existing brand or improve it?",
+   "a": "Of course. We can enhance your existing brand, update your colors/typography, or create a fresh modern identity while keeping your core style intact."
+  }
+ ],
+ "web-design": [
+  {
+   "q": "How long does a website design and development project take?",
+   "a": "Timelines vary based on scope, but a focused landing page typically takes 1–2 weeks, while a full marketing site with multiple pages usually ranges from 3–6 weeks including revisions and testing."
+  },
+  {
+   "q": "Do you build websites on WordPress or custom platforms?",
+   "a": "Yes. Most marketing sites are built on WordPress with a clean, custom front-end, while landing pages and apps can use other frameworks. We recommend a stack based on your goals, budget and internal team."
+  },
+  {
+   "q": "Will the website be responsive and SEO-friendly?",
+   "a": "Absolutely. All websites are designed mobile-first and tested across major devices. We implement SEO fundamentals such as clean code, semantic headings, meta tags, optimized images and fast loading times."
+  },
+  {
+   "q": "Can you help with copywriting and content for the site?",
+   "a": "Yes. We can refine your existing copy or create conversion-focused content from scratch that explains your offer clearly and supports your SEO keywords and brand voice."
+  },
+  {
+   "q": "Do you provide maintenance or support after launch?",
+   "a": "Yes. We offer optional care plans that cover updates, backups, performance monitoring and small design or content tweaks, so your website stays secure and up to date as your business grows."
+  }
+ ],
+ "contact": [
+  {
+   "q": "How long does a logo design project take?",
+   "a": "Most logo concepts are delivered within 3–5 business days, and revisions depend on your feedback speed. A complete brand identity usually takes 7–10 days."
+  },
+  {
+   "q": "Do you provide multiple logo concepts?",
+   "a": "Yes. Every package includes multiple unique concepts created from scratch. You choose the one you like, and we refine it until it’s perfect."
+  },
+  {
+   "q": "Will I receive all final files after the project?",
+   "a": "Absolutely. You will receive all essential formats — AI, EPS, PDF, PNG, JPG, and SVG — so you can use your design for web, print, and branding."
+  },
+  {
+   "q": "Do you also design websites?",
+   "a": "Yes. We provide complete website design services including UI/UX, landing pages, and WordPress development, fully responsive on all devices."
+  },
+  {
+   "q": "Can you work with my existing brand or improve it?",
+   "a": "Of course. We can enhance your existing brand, update your colors/typography, or create a fresh modern identity while keeping your core style intact."
+  }
+ ],
+ "ai-agent": [
+  {
+   "q": "What are AI Agents?",
+   "a": "AI Agents are intelligent automated systems that perform tasks, make decisions, and interact with users autonomously. They understand context, learn from interactions, and execute workflows without constant human input."
+  },
+  {
+   "q": "What kind of tasks can AI Agents handle?",
+   "a": "AI Agents can manage customer support, lead qualification, order processing, appointment scheduling, workflow automation, and more. They adapt according to your business needs."
+  },
+  {
+   "q": "Can I customize my AI Agent?",
+   "a": "Yes! AI Agents are fully customizable — from workflows and behavior to response style, knowledge base, and integrations. They can match your exact brand voice."
+  },
+  {
+   "q": "Can AI Agents communicate in multiple languages?",
+   "a": "Yes, they support multiple languages and can automatically detect and respond in the user's preferred language — perfect for global businesses."
+  },
+  {
+   "q": "How do AI Agents ensure data accuracy?",
+   "a": "They use advanced validation, cross-check information, and continuously learn from corrections. AI Agents escalate to human agents when needed to maintain high accuracy."
+  },
+  {
+   "q": "How do AI Agents work?",
+   "a": "They analyze user input, understand intent, fetch relevant data, and generate accurate responses. They integrate smoothly with your systems and improve through machine learning."
+  },
+  {
+   "q": "How do AI Agents interact with users?",
+   "a": "They interact via chat, email, voice, or integrated apps — offering instant, 24/7 communication while maintaining conversation context."
+  },
+  {
+   "q": "How do AI Agents integrate with forms?",
+   "a": "They auto-fill fields, validate inputs, guide users, and send the submitted data directly to your CRM or systems smoothly."
+  },
+  {
+   "q": "How secure is the data handled by AI Agents?",
+   "a": "All data is encrypted, access controlled, and fully compliant with standards like GDPR & SOC 2. Your data remains private and protected."
+  },
+  {
+   "q": "How do AI Agents improve customer service?",
+   "a": "They reduce wait times, provide instant responses, handle large volumes of queries, ensure consistency, and free human agents for complex tasks."
+  }
+ ],
+ "animated-videos": []
+}

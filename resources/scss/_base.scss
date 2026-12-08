@@ -1,0 +1,102 @@
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+    font-family: var(--f-body);
+    font-size: var(--t-base);
+    line-height: 1.65;
+    color: var(--c-text);
+    background: var(--c-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4 {
+    font-family: var(--f-display);
+    letter-spacing: -.025em;
+    line-height: 1.04;
+    color: inherit;
+    font-variation-settings: 'opsz' 96;
+}
+h1, .h1 { font-size: var(--t-h1); font-weight: 700; }
+h2, .h2 { font-size: var(--t-h2); font-weight: 700; }
+h3, .h3 { font-size: var(--t-h3); font-weight: 650; line-height: 1.12; }
+h4, .h4 { font-size: var(--t-h4); font-weight: 650; line-height: 1.2; letter-spacing: -.015em; }
+
+// Editorial emphasis: <em> inside headings renders in the serif italic
+h1 em, h2 em, h3 em, .display-title em {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.01em;
+}
+
+p { margin-bottom: 1.1em; }
+a { color: var(--c-primary); transition: color var(--dur) var(--ease); }
+a:hover { color: var(--c-primary-dark); }
+img, video { max-width: 100%; height: auto; }
+::selection { background: var(--c-primary); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+    position: absolute; left: 1rem; top: -100px; z-index: 2000;
+    background: var(--c-ink); color: #fff; padding: .6rem 1rem; border-radius: var(--r-sm);
+    &:focus { top: 1rem; color: #fff; }
+}
+
+// Layout helpers
+.container-wide { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+.container { padding-inline: clamp(1rem, 3vw, 1.5rem); }
+
+.section { padding-block: var(--s-section); position: relative; }
+.section--tight { padding-block: var(--s-section-sm); }
+.section--dark { background: var(--c-ink); color: #e9ecf2; }
+.section--dark .text-muted, .section--dark .lead-text { color: var(--c-muted-on-dark) !important; }
+.section--sand { background: var(--c-sand); }
+.section--paper2 { background: var(--c-paper-2); }
+.section--white { background: #fff; }
+
+.eyebrow {
+    display: inline-flex; align-items: center; gap: .65rem;
+    font-family: var(--f-body);
+    font-size: var(--t-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 1.25rem;
+    &::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+    .section--dark &, .on-dark & { color: var(--c-muted-on-dark); }
+    &--accent { color: var(--c-primary); }
+}
+.section-index { font-family: var(--f-serif); font-style: italic; color: var(--c-primary); margin-right: .25rem; letter-spacing: 0; text-transform: none; font-size: 1rem; }
+
+.display-title { font-size: var(--t-h2); margin-bottom: 1.25rem; max-width: 18ch; }
+.display-title--wide { max-width: 24ch; }
+.lead-text { font-size: var(--t-lg); color: var(--c-muted); max-width: 58ch; line-height: 1.6; }
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+.text-primary-brand { color: var(--c-primary) !important; }
+.text-accent { color: var(--c-accent) !important; }
+
+.section-head {
+    display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 1.1fr .9fr; align-items: end;
+        .lead-text { justify-self: end; margin-bottom: .6rem; }
+    }
+    &--center { text-align: center; justify-items: center; grid-template-columns: 1fr !important; .display-title { margin-inline: auto; } .lead-text { justify-self: center !important; } }
+}
+
+// Reveal animations (progressive: only hidden when JS + motion are available)
+.js-motion [data-reveal] { opacity: 0; transform: translateY(28px); }
+.js-motion [data-reveal].is-revealed { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+.visually-hidden-focusable:not(:focus):not(:focus-within) { @extend .visually-hidden; }
+
+// Honeypot
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

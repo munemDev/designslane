@@ -1,0 +1,97 @@
+// Logo maker / brief wizard — app-like shell
+.brief-body { background: var(--c-paper); min-height: 100svh; }
+.brief-shell { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+
+.brief-top { position: sticky; top: 0; z-index: 30; background: rgba(251,250,247,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-line);
+    &__bar { display: flex; align-items: center; gap: 1rem; height: 68px; }
+    .brand-logo { height: 32px; width: auto; }
+    @media (max-width: 359.98px) { &__bar { gap: .5rem; } &__step { display: none; } &__close { margin-left: auto; } }
+    &__step { margin-left: auto; font-size: .85rem; color: var(--c-muted); white-space: nowrap; strong { color: var(--c-text); } }
+    &__close { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--c-line); color: var(--c-text); flex-shrink: 0; &:hover { background: var(--c-ink); color: #fff; } }
+}
+.brief-progress { height: 4px; background: var(--c-line);
+    span { display: block; height: 100%; background: var(--c-primary); border-radius: 0 4px 4px 0; transition: width .6s var(--ease-out); }
+}
+.brief-steps { display: none; list-style: none; margin: 0; padding: .6rem 0; gap: .25rem; overflow-x: auto; scrollbar-width: none;
+    @include media-breakpoint-up(lg) { display: flex; }
+    li { flex: 1; min-width: 0; }
+    a, span { display: flex; align-items: center; gap: .45rem; font-size: .78rem; color: var(--c-muted); white-space: nowrap; padding: .25rem .4rem; border-radius: var(--r-sm); }
+    .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .65rem; font-weight: 700; border: 1px solid var(--c-line); background: #fff; flex-shrink: 0; }
+    .is-done .dot { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+    .is-current { color: var(--c-text); font-weight: 600; .dot { background: var(--c-primary); border-color: var(--c-primary); color: #fff; } }
+    a:hover { background: var(--c-paper-2); color: var(--c-text); }
+}
+
+.brief-main { padding: clamp(2rem, 5vw, 4rem) 0 7rem; }
+.brief-panel { max-width: 880px; margin-inline: auto; }
+.brief-panel--wide { max-width: 1100px; }
+.brief-q { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); margin-bottom: .75rem; max-width: 20ch; }
+.brief-help { color: var(--c-muted); font-size: var(--t-lg); margin-bottom: 2.25rem; max-width: 60ch; }
+.brief-field-lg { font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem) !important; font-family: var(--f-display); padding: 1rem 0 !important; border: 0 !important; border-bottom: 2px solid var(--c-line) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    &:focus { border-color: var(--c-primary) !important; }
+}
+
+// Selectable cards
+.choice-grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    &--lg { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+    &--sm { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+}
+.choice { position: relative; display: block; cursor: pointer; margin: 0;
+    input { position: absolute; opacity: 0; pointer-events: none; }
+    &__box { display: flex; flex-direction: column; height: 100%; border-radius: var(--r-md); border: 1.5px solid var(--c-line); background: #fff; overflow: hidden; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform .2s var(--ease); }
+    &__media { aspect-ratio: 4 / 3; background: var(--c-paper-2); display: grid; place-items: center; overflow: hidden;
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+    &__sample { font-size: 2rem; color: var(--c-text); text-align: center; padding: 1rem; line-height: 1.1; }
+    &__text { padding: .9rem 1rem 1rem; strong { display: block; font-weight: 600; font-size: .95rem; } small { display: block; color: var(--c-muted); font-size: .8rem; line-height: 1.4; margin-top: .2rem; } }
+    &__check { position: absolute; top: .65rem; right: .65rem; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1.5px solid var(--c-line); display: grid; place-items: center; color: transparent; font-size: .9rem; transition: all var(--dur) var(--ease); z-index: 1; }
+    &:hover .choice__box { border-color: #b9bfcb; transform: translateY(-2px); }
+    input:checked + .choice__box { border-color: var(--c-primary); box-shadow: 0 0 0 3px rgba(var(--c-primary-rgb), .15); }
+    input:checked + .choice__box .choice__check, input:checked ~ .choice__check { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+    input:focus-visible + .choice__box { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+}
+.swatch-row { display: flex; height: 64px; span { flex: 1; } }
+
+.chip-group { display: flex; flex-wrap: wrap; gap: .55rem; }
+.chip { position: relative; margin: 0; cursor: pointer;
+    input { position: absolute; opacity: 0; pointer-events: none; }
+    span { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--c-line); background: #fff; font-weight: 500; font-size: .92rem; transition: all var(--dur) var(--ease); }
+    input:checked + span { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+    input:focus-visible + span { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+    &:hover span { border-color: var(--c-text); }
+}
+
+.upload-drop { display: block; border: 1.5px dashed #c3c8d1; border-radius: var(--r-md); padding: 2rem; text-align: center; background: #fff; cursor: pointer; transition: border-color var(--dur), background var(--dur);
+    &:hover, &.is-dragover { border-color: var(--c-primary); background: rgba(var(--c-primary-rgb), .04); }
+    .bi { font-size: 2rem; color: var(--c-primary); }
+}
+.upload-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem;
+    li { display: flex; align-items: center; gap: .75rem; padding: .6rem .9rem; border-radius: var(--r-sm); background: #fff; border: 1px solid var(--c-line); font-size: .88rem; }
+}
+
+// Sticky bottom navigation
+.brief-nav { position: sticky; bottom: 0; z-index: 30; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--c-line); padding: .85rem 0 calc(.85rem + env(safe-area-inset-bottom));
+    &__inner { display: flex; align-items: center; gap: .75rem; }
+    .brief-nav__skip { margin-inline: auto; font-size: .9rem; color: var(--c-muted); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--c-text); } }
+    .brief-nav__spacer { margin-inline: auto; }
+    .kbd-hint { display: none; font-size: .78rem; color: var(--c-muted); kbd { background: var(--c-paper-2); color: var(--c-text); border: 1px solid var(--c-line); font-size: .72rem; }
+        @include media-breakpoint-up(lg) { display: inline-block; }
+    }
+    @include media-breakpoint-down(sm) { .btn { --bs-btn-padding-x: 1rem; } }
+}
+
+// Review screen
+.review-block { padding: 1.25rem 1.5rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--c-line); margin-bottom: 1rem;
+    &__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; h3 { font-size: 1.05rem; margin: 0; letter-spacing: -.01em; } a { font-size: .85rem; font-weight: 600; } }
+    dl { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: .4rem 1rem; margin: 0; font-size: .93rem; }
+    dt { color: var(--c-muted); font-weight: 500; }
+    dd { margin: 0; word-break: break-word; }
+    .empty { color: #a0a7b3; font-style: italic; }
+}
+.package-option { .choice__box { padding: 1.1rem 1.2rem; flex-direction: row; align-items: center; gap: 1rem; } .price { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; margin-left: auto; padding-right: 2rem; } }
+
+// Step transition
+.brief-panel { animation: brief-in .55s var(--ease-out) both; }
+@keyframes brief-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .brief-panel { animation: none; } }
+.brief-panel.is-leaving { opacity: 0; transform: translateY(-12px); transition: all .25s var(--ease); }
