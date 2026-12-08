@@ -1,91 +1,73 @@
 import { test, expect } from '@playwright/test';
 
 const unique = () => `E2E Co ${Date.now()}`;
+const shots = process.env.BRIEF_SHOTS; // optional folder for step screenshots
 
-test('homepage business name starts the logo maker and full brief submits', async ({ page }) => {
+test('homepage business name opens the brief on the slogan and the six steps submit', async ({ page }) => {
     const name = unique();
     await page.goto('/');
     await page.fill('#business_name', name);
     await page.click('.hero-form button[type=submit]');
     await expect(page).toHaveURL(/logo-maker\?business_name=/);
-    await expect(page.locator('#business_name')).toHaveValue(name);
 
+    const active = page.locator('.qb-step.is-active');
+    const next = page.locator('[data-qb-next]');
+    const shot = async (n) => shots && page.screenshot({ path: `${shots}/step-${n}.png` });
+
+    // Step 2 first, company already filled in
+    await expect(active.locator('h1')).toContainText('slogan');
+    await expect(page.locator('[data-qb-current]')).toHaveText('2');
+    await shot(2);
+    await page.click('[data-qb-prev]');
+    await expect(active.locator('#business_name')).toHaveValue(name);
+    await shot(1);
+    await page.keyboard.press('Enter');
+
+    await active.locator('#slogan').fill('Built to last');
+    await page.keyboard.press('Enter');
+
+    // Industry: choosing one moves on by itself
+    await expect(active.locator('h1')).toContainText('industry');
+    await shot(3);
     await page.selectOption('#industry', 'technology');
-    await page.fill('#slogan', 'Built to last');
-    await page.fill('#keyword', 'speed');
-    await page.click('[data-brief-next]');
-    await expect(page).toHaveURL(/step\/2$/);
 
-    // Step 2 — logo type
-    await page.click('label.choice:has-text("Wordmark")');
-    await page.click('[data-brief-next]');
-    // Step 3 — style (max 3)
-    for (const s of ['Modern', 'Minimal', 'Bold']) await page.click(`label.choice:has-text("${s}")`);
-    await expect(page.locator('input[value="luxury"]')).toBeDisabled();
-    await page.click('[data-brief-next]');
-    // Step 4 — colours
-    await page.click('label.choice:has-text("Ocean blues")');
-    await page.fill('#custom_colors', '#196BFF, navy');
-    await page.click('[data-brief-next]');
-    // Back keeps answers
-    await page.click('button[value=back]');
-    await expect(page).toHaveURL(/step\/4$/);
-    await expect(page.locator('input[value="ocean"]')).toBeChecked();
-    await page.click('[data-brief-next]');
-    // Step 5, 6, 7
-    await page.click('label.choice:has-text("Serif")');
-    await page.click('[data-brief-next]');
-    await page.fill('#target_audience', 'Small businesses');
-    await page.click('label.chip:has-text("Friendly")');
-    await page.click('[data-brief-next]');
-    await page.locator('input[type=file][name="uploads[]"]').setInputFiles({ name: 'ref.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') });
-    await page.click('[data-brief-next]');
-    // Step 8 — contact: required validation
-    await expect(page).toHaveURL(/step\/8$/);
-    await page.click('[data-brief-next]');
-    await expect(page.locator('.alert-inline--error')).toBeVisible();
-    await page.fill('#name', 'E2E Tester');
-    await page.fill('#email', 'e2e@example.com');
-    await page.click('[data-brief-next]');
-    // Step 9 — review
-    await expect(page).toHaveURL(/step\/9$/);
-    await expect(page.locator('.review-block').first()).toContainText(name);
-    await expect(page.locator('.review-block')).toContainText(['ref.png']);
-    // refresh keeps progress
-    await page.reload();
-    await expect(page.locator('.review-block').first()).toContainText(name);
-    await page.click('label.package-option:has-text("Gold")');
-    await page.click('[data-brief-next]');
-    await expect(page.locator('#terms_accepted')).toHaveClass(/is-invalid/);
-    await page.check('#terms_accepted');
-    await page.click('[data-brief-next]');
+    // Five words is required
+    await expect(active.locator('h1')).toContainText('five words');
+    await next.click();
+    await expect(active.locator('[data-qb-error]')).toBeVisible();
+    await shot(4);
+    await active.locator('#keyword').fill('Fast friendly modern tech studio');
+    await next.click();
+
+    // Email is required and must be valid
+    await expect(active.locator('h1')).toContainText('email');
+    await active.locator('#email').fill('not-an-email');
+    await next.click();
+    await expect(active.locator('[data-qb-error]')).toContainText('valid email');
+    await active.locator('#email').fill('e2e@example.com');
+    await shot(5);
+    await next.click();
+
+    // Phone is optional; the arrow becomes "Send brief"
+    await expect(active.locator('h1')).toContainText('phone');
+    await expect(next).toHaveClass(/is-submit/);
+    await page.selectOption('#phone_code', { label: '+44 United Kingdom' });
+    await active.locator('#phone').fill('7700 900123');
+    await shot(6);
+    await page.waitForTimeout(3200); // spam guard: minimum fill time
+    await next.click();
+
     await expect(page).toHaveURL(/thank-you$/);
-    await expect(page.locator('h1')).toContainText('E2E Tester');
-    await expect(page.getByRole('link', { name: /Continue to checkout/ })).toHaveAttribute('href', /order\?package=logo-gold/);
+    await expect(page.locator('h1')).toContainText(name);
 });
 
-test('skip brief jumps to contact and keeps business info', async ({ page }) => {
-    const name = unique();
-    await page.goto('/logo-maker?business_name=' + encodeURIComponent(name));
-    await page.click('[data-brief-next]');
-    await page.click('label.choice:has-text("Emblem")');
-    await page.click('button.brief-nav__skip');
-    await expect(page).toHaveURL(/step\/8$/);
-    await expect(page.locator('.alert-inline--success')).toContainText('saved');
-    await page.fill('#name', 'Skip Tester');
-    await page.fill('#email', 'skip@example.com');
-    await page.click('[data-brief-next]');
-    await expect(page.locator('.review-block').first()).toContainText(name);
-    await expect(page.locator('.review-block').nth(1)).toContainText('Emblem');
-    await page.check('#terms_accepted');
-    await page.click('[data-brief-next]');
-    await expect(page).toHaveURL(/thank-you$/);
-});
-
-test('cannot jump ahead to unreached steps', async ({ page }) => {
-    await page.goto('/logo-maker?business_name=Jump');
-    await page.click('[data-brief-next]');
-    const url = page.url().replace(/step\/2$/, 'step/9');
-    await page.goto(url);
-    await expect(page).toHaveURL(/step\/2$/);
+test('brief works without JavaScript as one form', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/logo-maker');
+    await expect(page.locator('.qb-step')).toHaveCount(6);
+    await expect(page.locator('.qb-nojs-submit')).toBeVisible();
+    await page.click('.qb-nojs-submit');
+    await expect(page.locator('.qb-step__error').first()).toBeVisible();
+    await context.close();
 });

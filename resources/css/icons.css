@@ -29,6 +29,7 @@ url("../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff?e3485313
 
 .bi-arrow-down::before { content: "\f128"; }
 .bi-arrow-left::before { content: "\f12f"; }
+.bi-arrow-repeat::before { content: "\f130"; }
 .bi-arrow-right::before { content: "\f138"; }
 .bi-arrow-up-right::before { content: "\f144"; }
 .bi-arrows-angle-expand::before { content: "\f14a"; }
@@ -72,6 +73,7 @@ url("../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff?e3485313
 .bi-question-circle::before { content: "\f505"; }
 .bi-reply::before { content: "\f520"; }
 .bi-search::before { content: "\f52a"; }
+.bi-shield-check::before { content: "\f52f"; }
 .bi-skip-forward::before { content: "\f55e"; }
 .bi-sliders::before { content: "\f56b"; }
 .bi-speedometer2::before { content: "\f580"; }

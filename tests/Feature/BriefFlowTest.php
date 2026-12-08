@@ -8,9 +8,7 @@ use App\Models\Brief;
 use App\Services\BriefWizard;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class BriefFlowTest extends TestCase
@@ -21,83 +19,82 @@ class BriefFlowTest extends TestCase
 
     protected $seed = true;
 
-    private function startBrief(): Brief
+    /** A complete, human-looking submission (the spam timer token is backdated). */
+    private function answers(array $overrides = []): array
     {
-        $this->post('/logo-maker', ['business_name' => 'Acme Bakery', 'industry' => array_key_first(BriefWizard::industries())])
-            ->assertRedirect();
-
-        return Brief::query()->sole();
+        return array_merge([
+            'business_name' => 'Acme Bakery',
+            'slogan' => 'Baked fresh daily',
+            'industry' => array_key_first(BriefWizard::industries()),
+            'keyword' => 'Fresh local friendly organic bakery',
+            'email' => 'Jane@Example.com',
+            'phone_code' => '+44',
+            'phone' => '7700 900123',
+            '_started' => encrypt(now()->subMinute()->timestamp),
+            'website' => '',
+        ], $overrides);
     }
 
-    public function test_step_one_requires_a_business_name(): void
+    public function test_brief_page_shows_six_questions_and_prefills_the_hero_name(): void
     {
-        $this->post('/logo-maker', [])->assertSessionHasErrors('business_name');
-        $this->assertDatabaseCount('briefs', 0);
+        $this->get('/logo-maker?business_name=Acme+Bakery')
+            ->assertOk()
+            ->assertSee('data-start="2"', false)
+            ->assertSee('value="Acme Bakery"', false)
+            ->assertSee('five words', false)
+            ->assertSee('phone number', false);
     }
 
-    public function test_full_brief_can_be_completed(): void
+    public function test_full_brief_is_stored_and_emailed(): void
     {
         Mail::fake();
-        Storage::fake('local');
 
-        $brief = $this->startBrief();
-        $url = fn ($step) => "/logo-maker/{$brief->uuid}/step/{$step}";
+        $this->post('/logo-maker', $this->answers())->assertRedirect(route('thank-you'));
 
-        $this->post($url(2), ['logo_types' => [array_key_first(BriefWizard::LOGO_TYPES)]])->assertRedirect($url(3));
-        $this->post($url(3), ['styles' => [array_key_first(BriefWizard::STYLES)]])->assertRedirect($url(4));
-        $this->post($url(4), ['custom_colors' => '#196BFF, navy'])->assertRedirect($url(5));
-        $this->post($url(5), [])->assertRedirect($url(6));
-        $this->post($url(6), ['target_audience' => 'Local families'])->assertRedirect($url(7));
-        $this->post($url(7), ['uploads' => [UploadedFile::fake()->image('ref.png')]])->assertRedirect($url(8));
-        $this->post($url(8), ['name' => 'Jane', 'email' => 'jane@example.com'])->assertRedirect($url(9));
-        $this->post($url(9), ['terms_accepted' => '1'])->assertRedirect(route('thank-you'));
-
-        $brief->refresh();
+        $brief = Brief::query()->sole();
         $this->assertSame('submitted', $brief->status);
+        $this->assertSame('jane@example.com', $brief->email);
+        $this->assertSame('+44 7700 900123', $brief->phone);
+        $this->assertSame('Baked fresh daily', $brief->slogan);
         $this->assertNotNull($brief->submitted_at);
-        $this->assertCount(1, $brief->attachments);
-        Storage::disk('local')->assertExists($brief->attachments->first()->path);
         Mail::assertQueued(BriefReceived::class);
         Mail::assertQueued(BriefConfirmation::class);
 
-        // A finished brief cannot be submitted twice.
-        $this->post($url(9), ['terms_accepted' => '1'])->assertRedirect(route('thank-you'));
-        Mail::assertQueued(BriefReceived::class, 1);
+        $this->get(route('thank-you'))->assertOk()->assertSee('Acme Bakery');
     }
 
-    public function test_skip_brief_jumps_to_contact_and_is_marked_skipped(): void
+    public function test_optional_questions_can_be_left_blank(): void
     {
         Mail::fake();
 
-        $brief = $this->startBrief();
+        $this->post('/logo-maker', $this->answers(['slogan' => '', 'industry' => '', 'phone' => '']))->assertRedirect(route('thank-you'));
 
-        $this->post("/logo-maker/{$brief->uuid}/skip")->assertRedirect("/logo-maker/{$brief->uuid}/step/8");
-        $this->post("/logo-maker/{$brief->uuid}/step/8", ['name' => 'Jane', 'email' => 'jane@example.com'])->assertRedirect();
-        $this->post("/logo-maker/{$brief->uuid}/step/9", ['terms_accepted' => '1'])->assertRedirect(route('thank-you'));
-
-        $this->assertSame('skipped', $brief->refresh()->status);
-        $this->assertNotNull($brief->skipped_at);
+        $brief = Brief::query()->sole();
+        $this->assertNull($brief->slogan);
+        $this->assertNull($brief->industry);
+        $this->assertNull($brief->phone);
     }
 
-    public function test_cannot_jump_ahead_of_furthest_step(): void
+    public function test_required_answers_are_validated(): void
     {
-        $brief = $this->startBrief();
-
-        $this->get("/logo-maker/{$brief->uuid}/step/9")->assertRedirect("/logo-maker/{$brief->uuid}/step/2");
+        $this->post('/logo-maker', $this->answers(['business_name' => '', 'keyword' => '', 'email' => 'not-an-email']))
+            ->assertSessionHasErrors(['business_name', 'keyword', 'email']);
+        $this->assertSame(0, Brief::query()->count());
     }
 
-    public function test_draft_is_private_to_the_session_that_created_it(): void
+    public function test_bots_are_redirected_without_storing_anything(): void
     {
-        $brief = $this->startBrief();
+        Mail::fake();
 
-        $this->flushSession();
-        $this->get("/logo-maker/{$brief->uuid}/step/2")->assertNotFound();
+        $this->post('/logo-maker', $this->answers(['website' => 'http://spam.example']))->assertRedirect(route('thank-you'));
+        $this->post('/logo-maker', $this->answers(['_started' => encrypt(now()->timestamp)]))->assertRedirect(route('thank-you'));
+
+        $this->assertSame(0, Brief::query()->count());
+        Mail::assertNothingQueued();
     }
 
-    public function test_returning_visitor_resumes_their_draft(): void
+    public function test_old_step_urls_redirect_to_the_brief(): void
     {
-        $brief = $this->startBrief();
-
-        $this->get('/logo-maker')->assertRedirect("/logo-maker/{$brief->uuid}/step/{$brief->current_step}");
+        $this->get('/logo-maker/some-uuid/step/3')->assertRedirect(route('brief.start'));
     }
 }

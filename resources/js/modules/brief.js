@@ -1,79 +1,111 @@
-// Logo maker wizard enhancements. Every step works as a normal form POST without JS.
+// Logo maker brief: one question per screen. Without JS the same form shows every question
+// stacked with a single submit button, so it always works.
 export function initBrief() {
-    const form = document.querySelector('[data-brief-form]');
-    if (!form) return;
-    const panel = document.querySelector('.brief-panel');
+    const root = document.querySelector('[data-qb]');
+    if (!root) return;
+    const form = root.querySelector('[data-qb-form]');
+    const steps = [...root.querySelectorAll('[data-qb-step]')];
+    const total = steps.length;
+    const prev = root.querySelector('[data-qb-prev]');
+    const next = root.querySelector('[data-qb-next]');
+    const meter = root.querySelector('[data-qb-meter]');
+    const current = root.querySelector('[data-qb-current]');
+    const bar = root.querySelector('[data-qb-bar]');
+    const dots = [...root.querySelectorAll('[data-qb-dots] li')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Prevent double submits + leave transition
-    form.addEventListener('submit', (e) => {
-        if (form.dataset.submitting) { e.preventDefault(); return; }
-        form.dataset.submitting = '1';
-        const submitter = e.submitter;
-        form.querySelectorAll('button[type="submit"]').forEach((b) => (b.disabled = true));
-        // keep the clicked button's name/value (disabled buttons are not submitted)
-        if (submitter?.name) {
-            const h = document.createElement('input');
-            h.type = 'hidden'; h.name = submitter.name; h.value = submitter.value;
-            form.appendChild(h);
-        }
-        if (submitter && submitter.dataset.loading) submitter.innerHTML = `<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> ${submitter.dataset.loading}`;
-        panel?.classList.add('is-leaving');
-    });
-    window.addEventListener('pageshow', () => { delete form.dataset.submitting; form.querySelectorAll('button[type="submit"]').forEach((b) => (b.disabled = false)); panel?.classList.remove('is-leaving'); });
+    let index = Math.min(Math.max(Number(root.dataset.start) || 1, 1), total) - 1;
 
-    // Enforce max selections on checkbox groups
-    form.querySelectorAll('[data-max]').forEach((group) => {
-        const max = Number(group.dataset.max);
-        const boxes = [...group.querySelectorAll('input[type="checkbox"]')];
-        const sync = () => {
-            const n = boxes.filter((b) => b.checked).length;
-            boxes.forEach((b) => (b.disabled = !b.checked && n >= max));
-            const counter = group.parentElement.querySelector('[data-max-count]');
-            if (counter) counter.textContent = `${n} / ${max} selected`;
-        };
-        boxes.forEach((b) => b.addEventListener('change', sync));
-        sync();
-    });
+    root.classList.add('is-js');
+    [prev, next, meter, root.querySelector('[data-qb-dots]')].forEach((el) => el && (el.hidden = false));
 
-    // Keyboard: Alt+→ next, Alt+← back (plain arrows would hijack text inputs)
-    document.addEventListener('keydown', (e) => {
-        if (!e.altKey) return;
-        if (e.key === 'ArrowRight') form.querySelector('[data-brief-next]')?.click();
-        if (e.key === 'ArrowLeft') { const back = document.querySelector('[data-brief-back]'); if (back) window.location.href = back.href; }
-    });
+    const field = (step) => step.querySelector('input:not([type=hidden]):not([tabindex="-1"]), select, textarea');
+    const errorEl = (step) => step.querySelector('[data-qb-error]');
 
-    // File upload list + drag/drop
-    const drop = form.querySelector('[data-upload]');
-    if (drop) {
-        const input = drop.querySelector('input[type="file"]');
-        const list = form.querySelector('[data-upload-list]');
-        const render = () => {
-            list.innerHTML = '';
-            [...input.files].forEach((f) => {
-                const li = document.createElement('li');
-                li.innerHTML = '<i class="bi bi-image" aria-hidden="true"></i><span></span><small class="ms-auto text-muted"></small>';
-                li.querySelector('span').textContent = f.name;
-                li.querySelector('small').textContent = `${(f.size / 1024 / 1024).toFixed(1)} MB`;
-                list.appendChild(li);
-            });
-        };
-        input.addEventListener('change', render);
-        ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-dragover'); }));
-        ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-dragover'); }));
-        drop.addEventListener('drop', (e) => { input.files = e.dataTransfer.files; render(); });
+    function setError(step, message) {
+        const el = errorEl(step);
+        const input = step.querySelector('.qb-field, .qb-phone');
+        el.textContent = message || '';
+        el.hidden = !message;
+        input?.classList.toggle('is-invalid', Boolean(message));
     }
 
-    // Custom colour picker mirrors into text field
-    form.querySelectorAll('[data-color-sync]').forEach((picker) => {
-        const target = form.querySelector(picker.dataset.colorSync);
-        picker.addEventListener('input', () => {
-            const vals = target.value.split(',').map((s) => s.trim()).filter(Boolean);
-            if (!vals.includes(picker.value)) vals.push(picker.value);
-            target.value = vals.slice(-5).join(', ');
+    // Client-side check for the current question; the server validates everything again.
+    function validate(step) {
+        const input = step.querySelector('input[required]');
+        if (input) {
+            const value = input.value.trim();
+            if (!value) {
+                setError(step, input.type === 'email' ? 'Please enter your email address.' : input.id === 'keyword' ? 'Please describe your business in a few words.' : 'Please enter your business name.');
+                return false;
+            }
+            if (input.type === 'email' && !input.checkValidity()) {
+                setError(step, 'Please enter a valid email address.');
+                return false;
+            }
+        }
+        const phone = step.querySelector('#phone');
+        if (phone && phone.value.trim() && !/^[0-9()\-.\s]{5,30}$/.test(phone.value.trim())) {
+            setError(step, 'Please enter a valid phone number.');
+            return false;
+        }
+        setError(step, '');
+        return true;
+    }
+
+    function show(i, dir = 1, focus = true) {
+        const from = steps[index];
+        index = i;
+        steps.forEach((s, n) => {
+            const active = n === index;
+            s.classList.toggle('is-active', active);
+            s.classList.remove('from-left', 'from-right');
+            s.toggleAttribute('inert', !active);
+            if (active && !reduce && from && from !== s) s.classList.add(dir > 0 ? 'from-right' : 'from-left');
         });
+        const last = index === total - 1;
+        prev.disabled = index === 0;
+        next.classList.toggle('is-submit', last);
+        next.setAttribute('aria-label', last ? 'Send brief' : 'Next question');
+        current.textContent = String(index + 1);
+        bar.style.width = `${((index + 1) / total) * 100}%`;
+        dots.forEach((d, n) => { d.classList.toggle('is-done', n < index); d.classList.toggle('is-current', n === index); });
+        if (focus) field(steps[index])?.focus({ preventScroll: true });
+    }
+
+    function go(delta) {
+        const target = index + delta;
+        if (target < 0 || target >= total) return;
+        if (delta > 0 && !validate(steps[index])) { field(steps[index])?.focus(); return; }
+        show(target, delta);
+    }
+
+    prev.addEventListener('click', () => go(-1));
+
+    form.addEventListener('submit', (e) => {
+        // The arrow (and Enter) moves forward until the last question, then it sends the brief.
+        if (index < total - 1) { e.preventDefault(); go(1); return; }
+        const bad = steps.findIndex((s) => !validate(s));
+        if (bad !== -1) { e.preventDefault(); show(bad, -1); return; }
+        if (form.dataset.sending) { e.preventDefault(); return; }
+        form.dataset.sending = '1';
+        next.disabled = true;
+        next.classList.add('is-loading');
+    });
+    window.addEventListener('pageshow', () => { delete form.dataset.sending; next.disabled = false; next.classList.remove('is-loading'); });
+
+    // Clear an error as soon as the visitor starts fixing it.
+    steps.forEach((s) => s.addEventListener('input', () => { if (!errorEl(s).hidden) setError(s, ''); }));
+
+    // Choosing an industry is an answer in itself: move on.
+    root.querySelector('#industry')?.addEventListener('change', (e) => { if (e.target.value) setTimeout(() => go(1), 180); });
+
+    // Alt + arrows move between questions (plain arrows stay inside the text field).
+    document.addEventListener('keydown', (e) => {
+        if (!e.altKey) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); index < total - 1 ? go(1) : form.requestSubmit(next); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     });
 
-    // Focus the first field for quick typing
-    const first = form.querySelector('[autofocus]');
-    if (first && window.matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
+    show(index, 1, true);
 }

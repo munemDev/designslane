@@ -1,5 +1,5 @@
 <x-mail::message>
-# Your brief is in, {{ $brief->name }}!
+# Your brief is in{{ $brief->name ? ", ".$brief->name : "" }}!
 
 Thanks for telling us about **{{ $brief->business_name }}**. Our designers will review your answers and get in touch {{ $brief->preferred_contact ? 'by '.$brief->preferred_contact : 'shortly' }}.
 

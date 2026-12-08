@@ -16,6 +16,6 @@ class PricingController extends Controller
         $groups = PackageCategory::query()->active()->with('activePackages.category')->get()
             ->filter(fn ($c) => $c->activePackages->isNotEmpty());
 
-        return view('pages.pricing', ['groups' => $groups, 'faqs' => Faq::query()->group('home')->get()]);
+        return view('pages.pricing', ['groups' => $groups, 'faqs' => Faq::query()->group('pricing')->get()]);
     }
 }

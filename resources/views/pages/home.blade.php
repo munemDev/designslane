@@ -224,7 +224,7 @@
 {{-- 09 — Testimonials --}}
 <section class="section section--paper2 reviews-home" aria-labelledby="reviews-title">
     <div class="container">
-        <x-section-head eyebrow="Testimonials" index="06" title="Client <em>feedback.</em>" lead="Real words from founders and teams we have designed for — on video and in writing." id="reviews-title" />
+        <x-section-head eyebrow="Testimonials" index="06" title="Client <em>feedback.</em>" lead="What founders and teams we have designed for say about working with us." id="reviews-title" />
 
         @if ($platforms->isNotEmpty())
             <ul class="rating-strip" aria-label="Ratings on review platforms" data-reveal>
@@ -242,7 +242,7 @@
             </ul>
         @endif
 
-        @if ($videoTestimonials->isNotEmpty())
+        @if (config('features.video_reviews', false) && $videoTestimonials->isNotEmpty())
             <div class="row g-3 g-lg-4 reviews-home__videos">
                 @foreach ($videoTestimonials as $t)
                     <div class="col-6 col-lg-3" data-reveal data-reveal-delay="{{ $loop->index * 80 }}"><x-video-card :t="$t" /></div>

@@ -80,6 +80,40 @@ class BriefWizard
 
     public const MAX_ATTACHMENTS = 5;
 
+    /** The public logo-maker brief: one question per screen. */
+    public const QUICK_STEPS = [
+        1 => ['key' => 'business_name', 'label' => 'Company', 'title' => 'Enter your <em>company name</em>', 'optional' => false],
+        2 => ['key' => 'slogan', 'label' => 'Slogan', 'title' => 'Enter your <em>slogan</em>', 'optional' => true],
+        3 => ['key' => 'industry', 'label' => 'Industry', 'title' => 'Select your <em>industry</em>', 'optional' => true],
+        4 => ['key' => 'keyword', 'label' => 'Five words', 'title' => 'Describe your business in <em>five words</em>', 'optional' => false],
+        5 => ['key' => 'email', 'label' => 'Email', 'title' => 'Enter your <em>email address</em>', 'optional' => false],
+        6 => ['key' => 'phone', 'label' => 'Phone', 'title' => 'Enter your <em>phone number</em>', 'optional' => true],
+    ];
+
+    /** Country dialling codes offered on the phone step (label => code). */
+    public const DIAL_CODES = [
+        'United States' => '+1', 'Canada' => '+1', 'United Kingdom' => '+44', 'Australia' => '+61', 'New Zealand' => '+64',
+        'Ireland' => '+353', 'Germany' => '+49', 'France' => '+33', 'Spain' => '+34', 'Italy' => '+39', 'Netherlands' => '+31',
+        'Belgium' => '+32', 'Switzerland' => '+41', 'Sweden' => '+46', 'Norway' => '+47', 'Denmark' => '+45', 'Poland' => '+48',
+        'Portugal' => '+351', 'United Arab Emirates' => '+971', 'Saudi Arabia' => '+966', 'Qatar' => '+974', 'Kuwait' => '+965',
+        'Pakistan' => '+92', 'India' => '+91', 'Bangladesh' => '+880', 'Singapore' => '+65', 'Malaysia' => '+60', 'Philippines' => '+63',
+        'Hong Kong' => '+852', 'Japan' => '+81', 'South Africa' => '+27', 'Nigeria' => '+234', 'Kenya' => '+254', 'Egypt' => '+20',
+        'Mexico' => '+52', 'Brazil' => '+55', 'Argentina' => '+54', 'Colombia' => '+57', 'Turkey' => '+90',
+    ];
+
+    public function quickRules(): array
+    {
+        return [
+            'business_name' => ['required', 'string', 'max:120'],
+            'slogan' => ['nullable', 'string', 'max:160'],
+            'industry' => ['nullable', Rule::in(array_keys(self::industries()))],
+            'keyword' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:190'],
+            'phone_code' => ['nullable', Rule::in(array_values(self::DIAL_CODES))],
+            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9()\-.\s]{5,30}$/'],
+        ];
+    }
+
     public static function industries(): array
     {
         static $list;
@@ -158,6 +192,7 @@ class BriefWizard
     {
         return [
             'business_name.required' => 'Please enter your business name.',
+            'keyword.required' => 'Please describe your business in a few words.',
             'name.required' => 'Please enter your name.',
             'email.required' => 'Please enter your email address so we can send your concepts.',
             'email.email' => 'Please enter a valid email address.',

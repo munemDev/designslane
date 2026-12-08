@@ -5,7 +5,7 @@
     <div class="mt-4"><x-platforms :platforms="$platforms" /></div>
 </x-page-hero>
 
-@if ($videoTestimonials->isNotEmpty())
+@if (config('features.video_reviews', false) && $videoTestimonials->isNotEmpty())
 <section class="section section--tight pb-0" aria-labelledby="video-title">
     <div class="container">
         <h2 class="h3 mb-4" id="video-title">Client stories on video</h2>
@@ -20,17 +20,20 @@
 
 <section class="section" data-reviews aria-labelledby="written-title">
     <div class="container">
-        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-end mb-4">
-            <h2 class="h3 mb-0" id="written-title">Written reviews <span class="text-muted fs-6 fw-normal">({{ $reviews->count() }})</span></h2>
-            <div class="d-flex flex-wrap gap-2 align-items-center">
-                <div role="group" aria-label="Filter by platform" class="d-flex flex-wrap gap-2">
+        <div class="reviews-head">
+            <h2 class="reviews-head__title" id="written-title">Written <em>reviews.</em> <span class="reviews-head__count">{{ $reviews->count() }}</span></h2>
+            <div class="reviews-toolbar">
+                <div role="group" aria-label="Filter by platform" class="reviews-toolbar__filters">
                     <button type="button" class="filter-btn" data-reviews-platform="all" aria-pressed="true">All</button>
                     @foreach ($reviews->pluck('platform')->filter()->unique() as $p)
                         <button type="button" class="filter-btn" data-reviews-platform="{{ $p }}" aria-pressed="false">{{ \App\Models\Testimonial::PLATFORMS[$p] ?? ucfirst($p) }}</button>
                     @endforeach
                 </div>
-                <label class="visually-hidden" for="reviewSearch">Search reviews</label>
-                <input id="reviewSearch" type="search" class="form-control" style="max-width:280px; min-width:0" placeholder="Search comments, names, keywords…" data-reviews-search>
+                <label class="reviews-toolbar__search">
+                    <span class="visually-hidden">Search reviews</span>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="reviewSearch" type="search" placeholder="Search names or keywords…" data-reviews-search>
+                </label>
             </div>
         </div>
         <p class="visually-hidden" aria-live="polite" data-reviews-status></p>

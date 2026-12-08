@@ -7,7 +7,7 @@
 }
 
 .price-grid { display: grid; gap: 1.5rem; padding: 1rem .6rem .6rem 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: stretch;
-    &--single { max-width: 560px; }
+    &--single { max-width: none; grid-template-columns: 1fr; padding-right: 0; }
 }
 .price-card { --tier: var(--c-primary); position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 1.6rem 1.6rem; border-radius: 22px; background: #fff; border: 1px solid rgba(11,18,32,.1);
     box-shadow: 0 1px 2px rgba(11,18,32,.04), 0 18px 40px -22px rgba(11,18,32,.25); transition: transform .25s var(--ease), box-shadow .25s var(--ease);
@@ -36,7 +36,7 @@
         li.is-heading { padding-left: 0; font-weight: 700; margin-top: .9rem; &::before { display: none; } }
         li.is-link::before { content: "\F4F4"; font-size: .7rem; }
     }
-    &__features--collapsible:not(.is-expanded) li:nth-child(n+11) { display: none; }
+    &__features--collapsible:not(.is-expanded) li:nth-child(n+9) { display: none; }
     &__more { background: none; border: 0; padding: 0; font-size: .85rem; font-weight: 600; color: var(--c-primary); margin: -1rem 0 1.25rem; text-align: left; }
 
     &__cta { width: 100%; padding-block: .85rem; border-radius: 999px; font-weight: 700; background: var(--c-ink); color: #fff; border: 0; box-shadow: none;
@@ -69,3 +69,40 @@
     }
 }
 .pricing-group { padding-block: clamp(3rem, 6vw, 5.5rem); border-bottom: 1px solid var(--c-line); scroll-margin-top: calc(var(--header-h) + 64px); }
+
+// Single "big" packages (Premium Logo, Art Director's Plan): a wide two-panel card,
+// price + CTA on the left, every inclusion visible in columns on the right.
+.price-card--wide { display: grid; padding: 0; height: auto; overflow: visible;
+    @include media-breakpoint-up(lg) { grid-template-columns: minmax(300px, 360px) 1fr; transform: none !important; }
+    &:hover { transform: translateY(-4px) !important; }
+    .price-card__aside { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; padding: 2.2rem 2rem 2rem; border-radius: 21px 21px 0 0;
+        @include media-breakpoint-up(lg) { border-radius: 21px 0 0 21px; }
+        &::before, &::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 22px solid rgba(255,255,255,.08); }
+        &::before { width: 240px; height: 240px; bottom: -110px; right: -90px; }
+        &::after { width: 110px; height: 110px; bottom: 50px; right: 70px; border-width: 12px; border-color: rgba(255,180,0,.22); }
+    }
+    .price-card__name { color: #fff; }
+    .price-card__dot { background: var(--c-accent); box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+    .price-card__price { color: #fff; font-size: clamp(3.4rem, 2.6rem + 2vw, 4.6rem); small { color: rgba(255,255,255,.7); } }
+    .price-card__tagline { color: rgba(255,255,255,.75); margin-bottom: 1.6rem; }
+    .price-card__cta { margin-top: auto; background: var(--c-accent); color: var(--c-ink);
+        &:hover, &:focus-visible { background: #fff; color: var(--c-ink); box-shadow: 0 12px 24px -10px rgba(11,18,32,.45); } }
+    .price-card__assure { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .8rem; color: rgba(255,255,255,.78);
+        .bi { color: var(--c-accent); margin-right: .2rem; } }
+    .price-card__body { padding: 2rem 1.6rem 1.8rem; background: #fff; color: var(--c-text); border-radius: 0 0 21px 21px;
+        @include media-breakpoint-up(lg) { padding: 2.4rem 2.4rem 2.2rem; border-radius: 0 21px 21px 0; } }
+    .price-card__inc { font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 1.2rem; padding-bottom: .9rem; border-bottom: 1.5px dashed rgba(11,18,32,.12); }
+    .price-card__features--cols { margin: 0; columns: 1; column-gap: 2rem; color: var(--c-text);
+        @include media-breakpoint-up(sm) { columns: 2; }
+        @include media-breakpoint-up(xl) { columns: 3; }
+        li { break-inside: avoid; }
+        li::before { background: rgba(25,107,255,.1); color: var(--c-primary); }
+    }
+    &.is-featured { background: #fff; border-color: rgba(25,107,255,.35);
+        .price-card__features { color: var(--c-text); li::before { background: rgba(25,107,255,.1); color: var(--c-primary); } }
+        .price-card__aside { background: radial-gradient(120% 80% at 100% 0, rgba(255,180,0,.25), transparent 55%), var(--c-primary); } }
+    &.price-card--dark { border-color: rgba(11,18,32,.2);
+        .price-card__aside { background: radial-gradient(120% 80% at 100% 0, rgba(25,107,255,.55), transparent 60%), var(--c-ink); }
+        .price-card__features--cols li::before { background: rgba(255,180,0,.2); color: #b07a00; } }
+    .price-card__badge { right: 1.5rem; }
+}

@@ -24,15 +24,11 @@ Route::get('/{slug}', [Frontend\PageController::class, 'legal'])
 // Leads
 Route::post('/leads', [Frontend\LeadController::class, 'store'])->middleware('throttle:leads')->name('leads.store');
 
-// Logo maker / brief wizard
+// Logo maker brief: six one-question screens, submitted once
 Route::get('/logo-maker', [Frontend\BriefController::class, 'start'])->name('brief.start');
 Route::post('/logo-maker', [Frontend\BriefController::class, 'create'])->middleware('throttle:brief-start')->name('brief.create');
-Route::middleware('throttle:brief')->prefix('logo-maker/{brief}')->name('brief.')->group(function () {
-    Route::get('/step/{step}', [Frontend\BriefController::class, 'show'])->whereNumber('step')->name('step');
-    Route::post('/step/{step}', [Frontend\BriefController::class, 'save'])->whereNumber('step')->name('save');
-    Route::post('/skip', [Frontend\BriefController::class, 'skip'])->name('skip');
-    Route::delete('/attachments/{attachment}', [Frontend\BriefController::class, 'removeAttachment'])->name('attachments.destroy');
-});
+// Old multi-step URLs (bookmarks, emails) land on the new brief.
+Route::get('/logo-maker/{any}', fn () => redirect()->route('brief.start'))->where('any', '.*');
 
 // Buy Now → existing CRM checkout (owner decision: no local checkout)
 Route::get('/order/{slug?}', [Frontend\OrderController::class, 'redirect'])->name('order');

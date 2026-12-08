@@ -4,97 +4,113 @@
   "name": "Logo Design",
   "anchor": "logo-design",
   "service": "logo-design",
-  "eyebrow": "Logo Design",
-  "title": "Logo Design",
-  "subtitle": "We craft logos infused with bold creativity, crisp lines, and colors harmonized to elevate your brand effortlessly.",
+  "eyebrow": "Logo design",
+  "title": "Standout <em>Logo Creations</em>",
+  "subtitle": "Logos with sharp ideas, clean lines and a balanced colour palette that lifts your brand.",
   "packages": [
    {
     "slug": "logo-bronze",
-    "name": "Bronze",
+    "name": "Startup",
     "price": 49,
     "features": [
      "2 Logo Concepts",
      "3 Revisions",
-     "No High Res. files",
-     "48 hours Delivery",
-     "100% Ownership",
-     "1 Finalized Logo"
+     "No High Res. Files",
+     "48 Hours Delivery",
+     "100% Ownership"
     ],
     "samples": [],
     "featured": false
    },
    {
     "slug": "logo-silver",
-    "name": "Silver",
+    "name": "Professional",
     "price": 99,
     "features": [
      "4 Logo Concepts",
      "6 Revisions",
      "Custom Logo",
      "Vector PDF File",
-     "48 hours Delivery",
+     "48 Hours Delivery",
      "HQ PNG + JPEG",
-     "100% Ownership",
-     "1 Finalized Logo"
+     "100% Ownership"
     ],
     "samples": [],
     "featured": false
    },
    {
     "slug": "logo-gold",
-    "name": "Gold",
+    "name": "Corporate",
     "price": 139,
     "features": [
      "6 Logo Concepts",
-     "Unlimited Revision",
+     "Unlimited Revisions",
      "Custom Logo",
-     "Vector EPS , PDF file",
+     "Vector EPS, PDF File",
      "24-48 H Delivery",
      "HQ PNG + JPEG",
-     "100% Ownership",
-     "1 Finalized Logo"
+     "100% Ownership"
     ],
     "samples": [],
     "featured": true
    },
    {
     "slug": "logo-platinum",
-    "name": "Platinum",
+    "name": "Ultimate",
     "price": 189,
     "features": [
      "Unlimited Logo Concepts",
-     "Unlimited Revision",
+     "Unlimited Revisions",
      "Custom Logo",
      "Editable Vector Ai",
      "24-48 H Delivery",
      "Vector EPS, PDF",
      "HQ PNG + JPEG",
      "100% Ownership",
-     "Business Card Design",
-     "1 Finalized Logo"
+     "Business Card Design"
     ],
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "Logo"
  },
  {
   "slug": "bundles",
-  "name": "3-in-1 Bundles",
+  "name": "3 in 1 Combo",
   "anchor": "three-in-one",
   "service": "branding",
-  "eyebrow": "3 In 1 Bundles",
-  "title": "LOGO + WEBSITE + BRANDING KIT",
-  "subtitle": "We craft logos infused with bold creativity, crisp lines, and colors harmonized to elevate your brand effortlessly.",
+  "eyebrow": "3 in 1 bundles",
+  "title": "Logo + Website + <em>Branding Kit</em>",
+  "subtitle": "Your logo, website and branding kit in one bundle, designed to match from day one.",
   "packages": [
    {
     "slug": "combo-basic",
     "name": "Basic",
     "price": 499,
     "features": [
-     "Single Page Website",
-     "Silver Logo",
-     "Basic Branding Kit"
+     "Professional Logo:",
+     "4 Logo Concepts",
+     "6 Revisions",
+     "Custom Logo",
+     "Vector PDF File",
+     "48 Hours Delivery",
+     "HQ PNG + JPEG",
+     "100% Ownership",
+     "Advance Branding Kit:",
+     "Business Card Design",
+     "Letterhead Design",
+     "Envelope Design",
+     "Email Signature",
+     "2 Social Covers",
+     "HTML Website:",
+     "5 Page Static Website",
+     "Jquery Slider Banner",
+     "W3C Certified HTML",
+     "UI Design",
+     "3 Banner Designs",
+     "Favicon",
+     "SEO Friendly Design"
     ],
     "samples": [],
     "featured": false
@@ -104,9 +120,35 @@
     "name": "Pro",
     "price": 999,
     "features": [
-     "Basic HTML Website",
-     "Platinum Logo",
-     "Corporate Kit"
+     "Ultimate Logo:",
+     "Unlimited Logo Concepts",
+     "Unlimited Revisions",
+     "Custom Logo",
+     "Editable Vector Ai",
+     "24-48 H Delivery",
+     "Vector EPS, PDF",
+     "HQ PNG + JPEG",
+     "100% Ownership",
+     "Business Card Design",
+     "Pro Branding Kit:",
+     "Business Card Design",
+     "Letterhead Design",
+     "Envelope Design",
+     "Email Signature",
+     "4 Social Covers",
+     "T-Shirt Design",
+     "Web Banner Design",
+     "CMS Website:",
+     "Web Development",
+     "W3C Certified HTML",
+     "Web Design UI",
+     "10 Stock Images",
+     "5 Banner Designs",
+     "Advance UI Effects",
+     "SEO Friendly Design",
+     "SEO Friendly Sitemap",
+     "Social Media Integration",
+     "4 Social Platforms"
     ],
     "samples": [],
     "featured": false
@@ -116,9 +158,49 @@
     "name": "Corporate",
     "price": 1499,
     "features": [
-     "CMS Website",
-     "Platinum Logo",
-     "Corporate Kit"
+     "Premium Logo:",
+     "Designed by our 20+ years experienced art directors",
+     "Unlimited Logo Concepts",
+     "Unlimited Revisions",
+     "100% Ownership",
+     "24 Hours Delivery Time",
+     "Ai, PDF, EPS, JPG & PNG Files",
+     "Business Card Design",
+     "Flyer Design",
+     "Font Names, Color Codes",
+     "Black and White Version Files",
+     "2 Social Cover Page Designs Add-on",
+     "Pro Branding Kit:",
+     "Business Card Design",
+     "Letterhead Design",
+     "Envelope Design",
+     "Email Signature",
+     "4 Social Covers",
+     "T-Shirt Design",
+     "Web Banner Design",
+     "E-Commerce Website:",
+     "Web Development",
+     "W3C Certified HTML",
+     "Admin Panel Support",
+     "Mobile Responsive Layout",
+     "Customers Login Area",
+     "Cart Integration",
+     "Payment Module Integration",
+     "Inventory Management",
+     "Unlimited Products & Categories",
+     "Easy Product Search",
+     "Product Reviews",
+     "Web Design & UI",
+     "15 Stock Images",
+     "8 Banner Designs",
+     "Favicon",
+     "Advance UI Effects",
+     "Basic Search Engine Submission",
+     "SEO Friendly Design",
+     "SEO Friendly Sitemap",
+     "Analytics Integration",
+     "Social Media Integration",
+     "4 Social Platforms"
     ],
     "samples": [],
     "featured": true
@@ -128,66 +210,103 @@
     "name": "Ultimate",
     "price": 1999,
     "features": [
-     "E-COM Website",
-     "Platinum Logo",
-     "Ultimate Kit"
+     "Premium Logo:",
+     "Designed by our 20+ years experienced art directors",
+     "Unlimited Logo Concepts",
+     "Unlimited Revisions",
+     "100% Ownership",
+     "24 Hours Delivery Time",
+     "Ai, PDF, EPS, JPG & PNG Files",
+     "Business Card Design",
+     "Flyer Design",
+     "Font Names, Color Codes",
+     "Black and White Version Files",
+     "2 Social Cover Page Designs Add-on",
+     "Premier Branding Kit:",
+     "Business Card Design",
+     "Letterhead Design",
+     "Envelope Design",
+     "Email Signature",
+     "4 Social Covers",
+     "T-Shirt Design",
+     "Web Banner Design",
+     "Signage Design",
+     "Car Stickers Design",
+     "Portal Website:",
+     "Web Development",
+     "Any one:",
+     "Job Portal",
+     "Professional Network",
+     "Social Network",
+     "Media Portal",
+     "Real Estate Portal",
+     "Medical Portal",
+     "News Portal",
+     "Enterprise Portal",
+     "Client/User Dashboard",
+     "Custom Coding",
+     "Module-wise Architecture",
+     "Extensive Admin Panel",
+     "Complete Deployment"
     ],
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "3 in 1 bundle"
  },
  {
   "slug": "award-winning",
-  "name": "Award Winning",
+  "name": "Premium Logo",
   "anchor": "award-winning",
   "service": "logo-design",
-  "eyebrow": "Logo Packages",
-  "title": "Award Winning Design Team Logo",
-  "subtitle": "We craft logos infused with bold creativity, crisp lines, and colors harmonized to elevate your brand effortlessly.",
+  "eyebrow": "Best seller",
+  "title": "Premium <em>Logo</em>",
+  "subtitle": "Designed by our 20+ years experienced art directors, with a business card and flyer included.",
   "packages": [
    {
     "slug": "award-winning",
-    "name": "Award Winning Package",
+    "name": "Premium Logo",
     "price": 399,
     "features": [
-     "Designed by our 20+ years Experienced Art Directors",
-     "UNLIMITED LOGO Concepts",
+     "Designed by our 20+ years experienced art directors",
+     "Unlimited Logo Concepts",
      "Unlimited Revisions",
      "100% Ownership",
-     "24 hours Delivery Time",
-     "Ai, PDF, EPS, JPG & PNG files",
+     "24 Hours Delivery Time",
+     "Ai, PDF, EPS, JPG & PNG Files",
      "Business Card Design",
      "Flyer Design",
-     "Font names, Color codes",
-     "Black and White version Files",
-     "2 Social Cover Page Designs Addon",
+     "Font Names, Color Codes",
+     "Black and White Version Files",
+     "2 Social Cover Page Designs Add-on",
      "100% Unique Design Guarantee",
      "100% Satisfaction Guarantee",
-     "100% Money Back Guarantee"
+     "100% Money Back Guarantee*"
     ],
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "One-time payment"
  },
  {
   "slug": "extensive-premium",
-  "name": "Extensive Premium",
+  "name": "Art Director's Plan",
   "anchor": "extensive",
   "service": "logo-design",
-  "eyebrow": "Premium",
-  "title": "Extensive Premium ART Director's Plan",
-  "subtitle": "We craft logos infused with bold creativity, crisp lines, and colors harmonized to elevate your brand effortlessly.",
+  "eyebrow": "Best seller",
+  "title": "Extensive Premium <em>Art Director’s Plan</em>",
+  "subtitle": "Designed by our 25+ years experienced art directors: your logo plus the complete set of brand stationery.",
   "packages": [
    {
     "slug": "logo-branding-premium",
     "name": "Extensive Premium Plan",
     "price": 599,
     "features": [
-     "UNLIMITED LOGO Concepts",
-     "UNLIMITED Revisions",
-     "All the Master files such as Editable Ai, Vector PDF, Vector EPS, JPG & PNG",
+     "Unlimited Logo Concepts",
+     "Unlimited Revisions",
+     "All master files: editable Ai, vector PDF, vector EPS, JPG & PNG",
      "48 Hours Delivery Time",
      "100% Ownership",
      "Custom Logo Design",
@@ -200,8 +319,8 @@
      "Flyer Design",
      "Bag Design",
      "Fax Template",
-     "4 Social Covers - Social Media (FB, Twitter, LinkedIn, or others)",
-     "T-Shirt Design - Front and Back T-shirt design",
+     "4 Social Covers (FB, X, LinkedIn or others)",
+     "T-Shirt Design (front and back)",
      "Web Banner Design",
      "Signage Design",
      "Car Stickers Design",
@@ -211,20 +330,21 @@
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "One-time payment"
  },
  {
   "slug": "branding",
   "name": "Branding",
   "anchor": "elite-branding",
   "service": "branding",
-  "eyebrow": "Branding Packages",
-  "title": "Elite Branding",
-  "subtitle": "Brand transformation is simple when guided with expert hands — and that’s the level of mastery we deliver.",
+  "eyebrow": "Branding kits",
+  "title": "Premium <em>Branding</em>",
+  "subtitle": "Stationery, social and print pieces designed by experts, so your brand looks the same everywhere.",
   "packages": [
    {
     "slug": "branding-basic",
-    "name": "Basic Plan",
+    "name": "Basic",
     "price": 59,
     "features": [
      "Business Card Design",
@@ -237,7 +357,7 @@
    },
    {
     "slug": "branding-startup",
-    "name": "Startup Plan",
+    "name": "Advance",
     "price": 99,
     "features": [
      "Business Card Design",
@@ -251,7 +371,7 @@
    },
    {
     "slug": "branding-pro",
-    "name": "Pro plan",
+    "name": "Pro",
     "price": 149,
     "features": [
      "Business Card Design",
@@ -267,7 +387,7 @@
    },
    {
     "slug": "branding-corporate",
-    "name": "Corporate Plan",
+    "name": "Premier",
     "price": 199,
     "features": [
      "Business Card Design",
@@ -283,27 +403,28 @@
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "Branding kit"
  },
  {
   "slug": "web",
   "name": "Web Design",
   "anchor": "website-design",
   "service": "web-design",
-  "eyebrow": "Web Design Packages",
-  "title": "Brilliant Website Design",
-  "subtitle": "Through visually stunning layouts and engaging website interactions, we bring your business the excellence it deserves.",
+  "eyebrow": "Web design",
+  "title": "Exceptional <em>Website Design</em>",
+  "subtitle": "Eye-catching layouts and smooth interactions that give your business the presence it deserves.",
   "packages": [
    {
     "slug": "web-static",
-    "name": "Static",
+    "name": "HTML",
     "price": 699,
     "features": [
      "5 Page Static Website",
      "Jquery Slider Banner",
      "W3C Certified HTML",
      "UI Design",
-     "3 Banner Design",
+     "3 Banner Designs",
      "Favicon",
      "SEO Friendly Design"
     ],
@@ -312,7 +433,7 @@
    },
    {
     "slug": "web-dynamic",
-    "name": "Dynamic",
+    "name": "CMS",
     "price": 1199,
     "features": [
      "Web Development",
@@ -340,9 +461,9 @@
      "Mobile Responsive Layout",
      "Customers Login Area",
      "Cart Integration",
-     "Pay. Module Integration",
+     "Payment Module Integration",
      "Inventory Management",
-     "Unltd. Products & Categories",
+     "Unlimited Products & Categories",
      "Easy Product Search",
      "Product Reviews",
      "Web Design & UI",
@@ -366,7 +487,7 @@
     "price": 2999,
     "features": [
      "Web Development",
-     "Any One:",
+     "Any one:",
      "Job Portal",
      "Professional Network",
      "Social Network",
@@ -384,121 +505,115 @@
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "Website"
  },
  {
   "slug": "video",
   "name": "Video Animation",
   "anchor": "budget-friendly",
   "service": "animated-videos",
-  "eyebrow": "Video Packages",
-  "title": "Budget-Friendly Packages",
-  "subtitle": "At Designslane, we deliver exceptional services at rates that fit your budget. The costs may be minimal, but the standards are consistently premium.",
+  "eyebrow": "Video animation",
+  "title": "Affordable <em>Video Animation</em> Packages",
+  "subtitle": "Explainer videos that tell your story clearly, at prices that respect your budget.",
   "packages": [
    {
     "slug": "video-bronze",
-    "name": "Bronze Plan",
+    "name": "Professional",
     "price": 499,
     "features": [
-     "60 seconds",
-     "Custom Work:",
-     "Script Writing",
-     "Detail Storyboard",
-     "Professional Voice over",
-     "Impressive Animation",
-     "Royalty free BG & SFX",
-     "More Features:",
-     "File Delivered in HD 720p",
-     "3 round of revisions in each phase",
-     "4 weeks Deadline",
+     "60-second custom video",
+     "Script writing",
+     "Detailed storyboard",
+     "Professional voice-over",
+     "Impressive animation",
+     "Royalty-free BG & SFX",
+     "File delivered in HD 720p",
+     "3 rounds of revisions per phase",
+     "4-week deadline",
      "100% satisfaction",
-     "100% Ownership Rights"
+     "100% ownership rights"
     ],
     "samples": [],
     "featured": false
    },
    {
     "slug": "video-silver",
-    "name": "Silver Plan",
+    "name": "Corporate",
     "price": 799,
     "features": [
-     "60 seconds",
-     "Custom Work:",
-     "Script Writing",
+     "60-second custom video",
+     "Script writing",
      "Storyboarding",
-     "Detail illustrations",
-     "Professional Voice over",
-     "Impressive Animation",
-     "Royalty free BG & SFX",
-     "More Features:",
-     "File Delivered in HD 720p",
-     "3 round of revisions in each phase",
-     "3 weeks Deadline",
+     "Detailed illustrations",
+     "Professional voice-over",
+     "Impressive animation",
+     "Royalty-free BG & SFX",
+     "File delivered in HD 720p",
+     "3 rounds of revisions per phase",
+     "3-week deadline",
      "100% satisfaction",
-     "100% Ownership Rights"
+     "100% ownership rights"
     ],
     "samples": [],
     "featured": false
    },
    {
     "slug": "video-gold",
-    "name": "Gold Plan",
+    "name": "Ultimate",
     "price": 999,
     "features": [
-     "60 seconds",
-     "Custom Work:",
-     "Script Writing",
+     "60-second custom video",
+     "Script writing",
      "Storyboarding",
-     "Detail illustrations",
-     "Professional Voice over",
-     "Impressive Animation",
-     "Royalty free BG & SFX",
-     "More Features:",
-     "File Delivered in HD 1080p",
-     "Multiple Revisions in each phase",
-     "2 weeks Deadline",
-     "Dedicated Project Manager",
+     "Detailed illustrations",
+     "Professional voice-over",
+     "Impressive animation",
+     "Royalty-free BG & SFX",
+     "File delivered in HD 1080p",
+     "Multiple revisions per phase",
+     "2-week deadline",
+     "Dedicated project manager",
      "100% satisfaction",
-     "100% Ownership Rights"
+     "100% ownership rights"
     ],
     "samples": [],
     "featured": true
    },
    {
     "slug": "video-platinum",
-    "name": "Platinum Plan",
+    "name": "Premium",
     "price": 1499,
     "features": [
-     "60 seconds",
-     "Custom Work:",
-     "2 Concepts + premium scriptwriting",
+     "60-second premium video",
+     "2 concepts + premium scriptwriting",
      "Storyboarding",
-     "Detail illustrations",
-     "Professional Voice over",
-     "Impressive Animation",
-     "Royalty free BG & SFX",
-     "More Features:",
-     "File Delivered in HD 1080p",
+     "Detailed illustrations",
+     "Professional voice-over",
+     "High-end animation",
+     "Royalty-free BG & SFX",
+     "File delivered in HD 1080p",
      "Unlimited revisions",
-     "6 weeks Deadline",
-     "Dedicated Project Manager",
+     "6-week deadline",
+     "Dedicated project manager",
      "100% satisfaction",
-     "100% Ownership Rights",
-     "Source File"
+     "100% ownership rights",
+     "Source files included"
     ],
     "samples": [],
     "featured": false
    }
-  ]
+  ],
+  "per": "Video animation"
  },
  {
   "slug": "animated-logo",
-  "name": "Animated Logo",
+  "name": "Logo Animation",
   "anchor": "logo-animation",
   "service": "animated-videos",
-  "eyebrow": "Logo",
-  "title": "Animated Logo",
-  "subtitle": "At Designslane, we deliver exceptional services at rates that fit your budget. The costs may be minimal, but the standards are consistently premium.",
+  "eyebrow": "Logo animation",
+  "title": "Animated <em>Logo</em>",
+  "subtitle": "Bring your logo to life for intros, social posts and ads.",
   "packages": [
    {
     "slug": "animated-logo-bronze",
@@ -598,6 +713,7 @@
     ],
     "featured": false
    }
-  ]
+  ],
+  "per": "Animated logo"
  }
 ]

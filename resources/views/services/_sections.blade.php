@@ -66,7 +66,7 @@
 @if ($hasPricing)
 <section class="section section--paper2" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
-        <x-section-head eyebrow="Packages" :title="e($pricing->first()->title ?: $service->title.' packages')" :lead="$pricing->first()->subtitle" :center="true" id="pricing-title" />
+        <x-section-head eyebrow="Packages" :title="$pricing->first()->title ? strip_tags($pricing->first()->title, '<em>') : e($service->title.' packages')" :lead="$pricing->first()->subtitle" :center="true" id="pricing-title" />
         @if ($pricing->count() > 1)
             <x-pricing-tabs :categories="$pricing" :id="'svc-'.$service->slug" />
         @else

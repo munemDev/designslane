@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('header-mode', 'overlay')
 @section('content')
-<x-page-hero eyebrow="Pricing" title="Plans &amp; <em>pricing.</em>" lead="High-quality design and development services at fair prices, built to increase your business value. Every package includes 100% ownership." :crumbs="['Pricing' => null]" image="/assets/images/services/pricing-packages.webp" />
+<x-page-hero class="page-hero--veiled" eyebrow="Digital services" title="Package pricing. <em>Logo, branding &amp; website.</em>" lead="Tier names, bundle prices and feature lists match our published rate card. Pick a package and start now, or request a quote." :crumbs="['Pricing' => null]" image="/assets/images/services/pricing-packages.webp" />
 
 <nav class="pricing-nav" aria-label="Package categories" data-pricing-nav>
     <div class="container">
@@ -23,7 +23,7 @@
             <div class="section-head">
                 <div>
                     <p class="eyebrow">{{ $g->eyebrow ?: $g->name }}</p>
-                    <h2 class="display-title display-title--wide text-balance" id="group-{{ $g->slug }}">{{ $g->title ?: $g->name }}</h2>
+                    <h2 class="display-title display-title--wide text-balance" id="group-{{ $g->slug }}">{!! $g->title ? strip_tags($g->title, '<em>') : e($g->name) !!}</h2>
                 </div>
                 @if ($g->subtitle)<p class="lead-text">{{ $g->subtitle }}</p>@endif
             </div>
@@ -36,6 +36,6 @@
     </section>
 @endforeach
 
-<x-faq-section :faqs="$faqs" />
-<x-cta-band title="Not sure which package fits?" text="Tell us about your project and we’ll recommend the right package — or build a custom quote." :primary="route('contact')" primary-label="Get a custom quote" :secondary="route('brief.start')" secondary-label="Start a logo brief" />
+<x-faq-section :faqs="$faqs" title="Before you <em>order.</em>" lead="Quick answers about our packages, bundles and payment." />
+<x-cta-band title="Not sure which package fits?" text="Describe your project and we’ll recommend the right tier, or a custom mix of design, development and SEO services." :primary="route('contact')" primary-label="Request a quote" :secondary="route('brief.start')" secondary-label="Start a logo brief" />
 @endsection

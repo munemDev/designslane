@@ -28,6 +28,14 @@
     &.is-entering { opacity: 0; transform: scale(.97); }
 }
 .work-web img { object-position: top; }
+// Whole piece always visible: image is contained, a blurred copy of itself fills the edges.
+.work-card:not(.work-web) { isolation: isolate;
+    // Top and bottom bands: the image's own edge rows stretched, so the logo background simply continues.
+    &::before, &::after { content: ""; position: absolute; left: -6%; right: -6%; height: 56%; z-index: -1; filter: blur(6px); background-image: var(--work-bg); background-repeat: no-repeat; background-size: 100% 4000%; }
+    &::before { top: -6%; background-position: top; }
+    &::after { bottom: -6%; background-position: bottom; }
+    img { object-fit: contain; }
+}
 .portfolio-more { display: flex; justify-content: center; margin-top: 2.5rem; }
 
 // HOMEPAGE SHOWCASE — masonry columns keep every piece at its natural ratio.

@@ -223,6 +223,7 @@ class ContentSeeder extends Seeder
                 $package = Package::query()->updateOrCreate(['slug' => $p['slug']], [
                     'package_category_id' => $category->id,
                     'name' => $p['name'],
+                    'tagline' => $cat['per'] ?? null,
                     'price_cents' => $p['price'] * 100,
                     'currency' => 'USD',
                     'is_featured' => $p['featured'],
@@ -282,15 +283,21 @@ class ContentSeeder extends Seeder
     {
         $data = $this->data('faqs');
         $data['animated-videos'] = [
-            ['q' => 'How long does an animated video take?', 'a' => 'Timelines depend on the package: from 2 weeks (Gold) to 6 weeks (Platinum) for a 60-second video, including revision rounds in each phase.'],
+            ['q' => 'How long does an animated video take?', 'a' => 'Timelines depend on the package: from 2 weeks (Ultimate) to 6 weeks (Premium) for a 60-second video, including revision rounds in each phase.'],
             ['q' => 'What is included in every video package?', 'a' => 'Script writing, storyboarding, professional voice-over, animation and royalty-free background music and sound effects, with 100% ownership rights.'],
-            ['q' => 'Which resolution will I receive?', 'a' => 'Bronze and Silver are delivered in HD 720p; Gold and Platinum in HD 1080p.'],
+            ['q' => 'Which resolution will I receive?', 'a' => 'Professional and Corporate are delivered in HD 720p; Ultimate and Premium in HD 1080p.'],
         ];
         $data['branding'] = array_values(array_filter($data['home'], fn ($f) => str_contains($f['q'], 'existing brand') || str_contains($f['q'], 'final files')));
-        $data['branding'][] = ['q' => 'What does a branding kit include?', 'a' => 'Depending on the plan: business card, letterhead and envelope design, email signature, social covers, T-shirt, web banner, signage and car sticker designs — always with 1 finalized logo.'];
+        $data['branding'][] = ['q' => 'What does a branding kit include?', 'a' => 'Depending on the plan: business card, letterhead and envelope design, email signature, social covers, T-shirt, web banner, signage and car sticker designs — with 100% ownership of every file.'];
         $data['social-digital'] = [
             ['q' => 'Which platforms do you design for?', 'a' => 'We size covers, posts and banners for the platforms you use, such as Facebook, Instagram, LinkedIn and X.'],
             ['q' => 'Can social creatives be bundled with my logo?', 'a' => 'Yes. Branding plans include social covers, and you can request additional creatives through a custom quote.'],
+        ];
+
+        $data['pricing'] = [
+            ['q' => 'Are these the same packages as on your rate card?', 'a' => 'Yes. Tier names, prices and core inclusions match our standard packages. Tell us which tier you are ordering when you get in touch.'],
+            ['q' => 'Can I combine services?', 'a' => 'Ask for a custom bundle on the contact page. We often stack logo, website and marketing scopes.'],
+            ['q' => 'How do I pay?', 'a' => 'Click Start now on any package to pay securely online by card. Prefer to talk first? Contact us and we will confirm scope, then send a payment link. Bundles and packages are one-time unless we agree a retainer in writing.'],
         ];
 
         foreach ($data as $group => $items) {
