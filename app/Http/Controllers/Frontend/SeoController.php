@@ -19,7 +19,6 @@ class SeoController extends Controller
 
     public function sitemap()
     {
-<<<<<<< HEAD
         $xml = Cache::remember('seo.sitemap.'.md5(url('/')), 3600, function () {
             $urls = collect([
                 ['loc' => route('home'), 'priority' => '1.0'],
@@ -29,23 +28,9 @@ class SeoController extends Controller
                 ['loc' => route('about'), 'priority' => '0.6'],
                 ['loc' => route('contact'), 'priority' => '0.7'],
                 ['loc' => route('ai-agent'), 'priority' => '0.6'],
-                ['loc' => route('brief.start'), 'priority' => '0.8'],
             ]);
             Service::query()->active()->get()->each(fn ($s) => $urls->push(['loc' => $s->url(), 'priority' => '0.9', 'lastmod' => $s->updated_at]));
             Page::query()->where('is_active', true)->get()->each(fn ($p) => $urls->push(['loc' => route('legal', $p->slug), 'priority' => '0.3', 'lastmod' => $p->updated_at]));
-=======
-        $urls = collect([
-            ['loc' => route('home'), 'priority' => '1.0'],
-            ['loc' => route('portfolio'), 'priority' => '0.8'],
-            ['loc' => route('pricing'), 'priority' => '0.9'],
-            ['loc' => route('reviews'), 'priority' => '0.6'],
-            ['loc' => route('about'), 'priority' => '0.6'],
-            ['loc' => route('contact'), 'priority' => '0.7'],
-            ['loc' => route('ai-agent'), 'priority' => '0.6'],
-        ]);
-        Service::query()->active()->get()->each(fn ($s) => $urls->push(['loc' => $s->url(), 'priority' => '0.9', 'lastmod' => $s->updated_at]));
-        Page::query()->where('is_active', true)->get()->each(fn ($p) => $urls->push(['loc' => route('legal', $p->slug), 'priority' => '0.3', 'lastmod' => $p->updated_at]));
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
 
             return view('seo.sitemap', ['urls' => $urls])->render();
         });

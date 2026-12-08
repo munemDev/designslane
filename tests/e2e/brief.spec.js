@@ -24,14 +24,9 @@ test('homepage business name asks new or existing, then the six steps submit', a
     const next = page.locator('[data-qb-next]');
     const shot = async (n) => shots && page.screenshot({ path: `${shots}/step-${n}.png` });
 
-<<<<<<< HEAD
-    // Step 2 first, company already filled in
-    await expect(active.locator('.qb-step__q')).toContainText('slogan');
-=======
     // Step 2 first, company already filled in; every step focuses its field
     await expect(active.locator('h2')).toContainText('slogan');
     await expect(page.locator('#slogan')).toBeFocused();
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
     await expect(page.locator('[data-qb-current]')).toHaveText('2');
     await shot(2);
     await page.click('[data-qb-prev]');
@@ -45,22 +40,14 @@ test('homepage business name asks new or existing, then the six steps submit', a
     await page.keyboard.press('Enter');
 
     // Industry: choosing one moves on by itself
-<<<<<<< HEAD
-    await expect(active.locator('.qb-step__q')).toContainText('industry');
-=======
     await expect(active.locator('h2')).toContainText('industry');
     await expect(page.locator('#industry')).toBeFocused();
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
     await shot(3);
     await page.selectOption('#industry', 'technology');
 
     // Five words is required
-<<<<<<< HEAD
-    await expect(active.locator('.qb-step__q')).toContainText('five words');
-=======
     await expect(active.locator('h2')).toContainText('five words');
     await expect(page.locator('#keyword')).toBeFocused();
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
     await next.click();
     await expect(active.locator('[data-qb-error]')).toBeVisible();
     await shot(4);
@@ -68,12 +55,8 @@ test('homepage business name asks new or existing, then the six steps submit', a
     await next.click();
 
     // Email is required and must be valid
-<<<<<<< HEAD
-    await expect(active.locator('.qb-step__q')).toContainText('email');
-=======
     await expect(active.locator('h2')).toContainText('email');
     await expect(page.locator('#email')).toBeFocused();
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
     await active.locator('#email').fill('not-an-email');
     await next.click();
     await expect(active.locator('[data-qb-error]')).toContainText('valid email');
@@ -82,12 +65,8 @@ test('homepage business name asks new or existing, then the six steps submit', a
     await next.click();
 
     // Phone is optional; the arrow becomes "Send brief"
-<<<<<<< HEAD
-    await expect(active.locator('.qb-step__q')).toContainText('phone');
-=======
     await expect(active.locator('h2')).toContainText('phone');
     await expect(page.locator('#phone_code')).toBeFocused();
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
     await expect(next).toHaveClass(/is-submit/);
     await page.selectOption('#phone_code', { label: '+44 United Kingdom' });
     await active.locator('#phone').fill('7700 900123');

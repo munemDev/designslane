@@ -326,7 +326,6 @@ class ContentSeeder extends Seeder
         $rows = [
             // Titles stay under ~46 characters so "<title> | Designslane" fits in 60; descriptions aim for 140–160.
             '/' => ['Custom Logo Maker | Online Logo Maker', 'Need a custom logo maker that converts? Get a powerful, memorable logo built for growth and brand authority, start designing now with Designslane!'],
-<<<<<<< HEAD
             '/logo-design' => ['Custom Logo Design Services from $49', 'Custom logo design by professional designers: strategic, memorable marks that scale across print, web and social media. Logo packages start at just $49.'],
             '/branding' => ['Brand Identity & Stationery Design', 'Brand identity kits with business cards, letterheads, envelopes, email signatures and social covers, designed to keep your brand consistent everywhere.'],
             '/web-design' => ['Web Design & Development Services', 'Responsive, SEO-friendly website design and development that loads fast, works on every device and turns visitors into leads, bookings and sales.'],
@@ -338,19 +337,6 @@ class ContentSeeder extends Seeder
             '/about' => ['About Us: Logo, Branding & Web Design Studio', 'Designslane is a design studio building strong visual identities: custom logo design, brand systems, websites and animation for businesses of every size.'],
             '/contact' => ['Contact Us: Get a Free Design Quote', 'Contact Designslane by phone, email or the project form. Share your brief for a logo, brand or website and receive a tailored proposal within 24 hours.'],
             '/ai-agent' => ['AI Agent Development Services', 'Custom AI agents for WhatsApp, Calendly, HubSpot and Shopify that automate customer support, lead capture, bookings and sales for your business 24/7.'],
-=======
-            '/logo-design' => ['Custom Logo Design Services', 'Strategic, memorable custom logos that scale across print, digital platforms and social media. Packages from $49.'],
-            '/branding' => ['Brand Identity & Stationery Design', 'Business cards, letterheads, social covers and complete brand identity kits designed for consistency.'],
-            '/web-design' => ['Web Design & Development', 'Responsive, SEO-friendly websites that load fast and convert visitors into leads, bookings and sales.'],
-            '/animated-videos' => ['Animated Explainer Videos', '2D, 3D, whiteboard and explainer videos with script, storyboard and professional voice-over.'],
-            '/social-digital' => ['Social Media & Digital Design', 'Social media posts, ads and digital creatives that represent your brand consistently across channels.'],
-            '/portfolio' => ['Portfolio — Logos, Branding & Websites', 'Browse custom logo, brand identity, website and animated logo projects by Designslane. Filter by category and see the work before you start your brief.'],
-            '/pricing' => ['Logo, Branding & Website Pricing', 'Compare logo design, branding, website, video and bundle packages from $49. Clear prices, what each package includes, and a brief that takes minutes.'],
-            '/reviews' => ['Client Reviews', 'Read what clients say about Designslane logo design, branding and website projects, with reviews from Google, Trustpilot and other platforms.'],
-            '/about' => ['About Us', 'Meet Designslane: a creative team designing custom logos, brand identities, websites and animated videos for startups and growing businesses.'],
-            '/contact' => ['Contact Us', 'Tell us about your logo, branding or website project. Send a message, call or chat with the Designslane team and get a tailored proposal.'],
-            '/ai-agent' => ['AI Agent Services', 'AI agents for WhatsApp, Calendly, HubSpot and Shopify that answer customers, capture leads and book calls, built and set up by Designslane.'],
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
         ];
         foreach ($rows as $path => [$title, $desc]) {
             SeoMetadata::query()->updateOrCreate(['path' => $path], ['title' => $title, 'description' => $desc]);

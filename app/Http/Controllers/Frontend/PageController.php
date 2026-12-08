@@ -65,19 +65,12 @@ class PageController extends Controller
     public function legal(Seo $seo, string $slug)
     {
         $page = Page::query()->where('slug', $slug)->where('is_active', true)->firstOrFail();
-<<<<<<< HEAD
         // Stored titles can read "Designslane — TERMS AND CONDITIONS"; the <title> gets a clean "Terms and Conditions".
         $name = self::cleanTitle($page->title);
-        $seo->set([
-            'title' => $name,
-            'description' => $page->subtitle ?: 'Read the '.site('brand_name').' '.$name.': how it applies to our logo, branding, website and animation design services, and how to contact us with questions.',
-        ])->breadcrumbs([$name => null]);
-=======
         // A one-line subtitle is too thin for a meta description: lead with it, then the opening of the page.
         $intro = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $page->body))));
-        $description = Str::limit(trim(($page->subtitle ? rtrim($page->subtitle, '. ').'. ' : '').$intro) ?: $page->title.' for '.site('brand_name').'.', 155, '…');
-        $seo->set(['title' => $page->title, 'description' => $description])->breadcrumbs([$page->title => null]);
->>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
+        $description = Str::limit(trim(($page->subtitle ? rtrim($page->subtitle, '. ').'. ' : '').$intro) ?: $name.' for '.site('brand_name').'.', 155, '…');
+        $seo->set(['title' => $name, 'description' => $description])->breadcrumbs([$name => null]);
 
         // Build a table of contents from <h2> headings and add ids to them
         $toc = [];
