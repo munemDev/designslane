@@ -101,6 +101,33 @@
     .hero-form__btn { width: 100%; justify-content: center; }
 }
 
+// "New or existing business?" popup after the hero form.
+.stage-modal {
+    .modal-dialog { max-width: 520px; padding: .75rem; }
+    .modal-content { position: relative; border: 0; border-radius: var(--r-lg, 24px); padding: clamp(1.5rem, 4vw, 2.25rem); background: #fff; box-shadow: 0 40px 90px -30px rgba(11,18,32,.55); }
+}
+.stage-modal__close { position: absolute; top: .9rem; right: .9rem; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--c-surface, #f3f5f9); color: var(--c-ink); display: grid; place-items: center;
+    &:hover, &:focus-visible { background: var(--c-ink); color: #fff; }
+}
+.stage-modal__title { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 2.5rem .6rem 0; overflow-wrap: anywhere;
+    em { font-family: var(--f-serif); font-weight: 400; color: var(--c-primary); }
+    [data-stage-name] { color: var(--c-primary); }
+}
+.stage-modal__lead { color: var(--c-muted); margin-bottom: 1.4rem; }
+.stage-modal__options { display: grid; gap: .75rem; }
+.stage-option {
+    display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
+    padding: 1rem 1.1rem; min-height: 72px; border: 1px solid var(--c-line); border-radius: 18px; background: #fff; color: var(--c-ink);
+    transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+    &:hover, &:focus-visible { border-color: var(--c-primary); box-shadow: 0 0 0 5px rgba(var(--c-primary-rgb), .12); outline: 0; transform: translateY(-1px);
+        .stage-option__go { transform: translateX(3px); color: var(--c-primary); }
+    }
+    &.is-chosen { border-color: var(--c-primary); background: rgba(var(--c-primary-rgb), .06); }
+}
+.stage-option__icon { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.25rem; background: rgba(var(--c-primary-rgb), .1); color: var(--c-primary); }
+.stage-option__text { flex: 1; display: grid; gap: .15rem; strong { font-size: 1.05rem; } small { color: var(--c-muted); font-size: .9rem; line-height: 1.35; } }
+.stage-option__go { color: var(--c-muted); transition: transform .2s var(--ease-out), color .2s; }
+
 .hero__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; margin-top: clamp(1.25rem, 3vh, 1.75rem); }
 .hero__links-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.45); }
 .hero__link { color: #fff; font-weight: 600; font-size: .95rem; display: inline-flex; align-items: center; gap: .4rem; padding-bottom: .15rem;

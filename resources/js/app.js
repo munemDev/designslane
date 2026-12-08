@@ -14,6 +14,7 @@ import { initSliders } from './modules/sliders';
 import { initPricing } from './modules/pricing';
 import { initBrief } from './modules/brief';
 import { initReviews } from './modules/reviews';
+import { initHeroBrief } from './modules/hero-brief';
 
 window.bootstrap = { Collapse, Modal, Offcanvas, Tab };
 
@@ -28,6 +29,7 @@ ready(() => {
     initPricing();
     initReviews();
     initBrief();
+    initHeroBrief();
     initSliders();
     initMotion();
 });

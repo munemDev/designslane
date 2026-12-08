@@ -24,17 +24,23 @@
     <form class="qb-form" method="POST" action="{{ route('brief.create') }}" novalidate data-qb-form>
         @csrf
         <input type="hidden" name="utm" value="">
+        <input type="hidden" name="business_stage" value="{{ old('business_stage', $stage) }}">
         <input type="hidden" name="_started" value="{{ encrypt(now()->timestamp) }}">
         <div class="visually-hidden" aria-hidden="true"><label for="qb-website">Website</label><input type="text" id="qb-website" name="website" tabindex="-1" autocomplete="off"></div>
 
         <button type="button" class="qb-arrow qb-arrow--prev" data-qb-prev aria-label="Previous question" hidden><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
 
         <main class="qb-stage" id="brief-main">
+            <h1 class="visually-hidden">Start your logo brief</h1>
             @foreach ($steps as $n => $s)
                 <section class="qb-step" data-qb-step="{{ $n }}" aria-labelledby="qb-q-{{ $n }}">
                     <p class="qb-step__count"><span>{{ str_pad($n, 2, '0', STR_PAD_LEFT) }}</span> / {{ str_pad($total, 2, '0', STR_PAD_LEFT) }}</p>
+<<<<<<< HEAD
                     @php($tag = $loop->first ? 'h1' : 'h2')
                     <{{ $tag }} class="qb-step__q text-balance" id="qb-q-{{ $n }}">{!! $s['title'] !!}@if ($s['optional']) <span class="qb-step__opt">Optional</span>@endif</{{ $tag }}>
+=======
+                    <h2 class="qb-step__q text-balance" id="qb-q-{{ $n }}">{!! $s['title'] !!}@if ($s['optional']) <span class="qb-step__opt">Optional</span>@endif</h2>
+>>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
 
                     @switch($s['key'])
                         @case('business_name')

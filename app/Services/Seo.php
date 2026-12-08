@@ -90,6 +90,7 @@ class Seo
 
         return [
             'title' => $fullTitle,
+<<<<<<< HEAD
             'description' => $description,
             'image' => site_asset($imagePath),
             'image_width' => $m[2][0] ?? null,
@@ -97,6 +98,12 @@ class Seo
             'image_alt' => $this->data['image_alt'] ?? $title,
             'canonical' => $canonical,
             'robots' => $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+=======
+            'description' => $override['description'] ?? $this->data['description'] ?? site('seo_description'),
+            'image' => site_asset($override['og_image'] ?? $this->data['image'] ?? site('og_image')),
+            'canonical' => $this->data['canonical'] ?? url()->current(),
+            'robots' => $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+>>>>>>> fdab2d5836e5a0abccba252c5f232e7a21f9f3df
             'type' => $this->data['type'] ?? 'website',
             'locale' => str_replace('-', '_', app()->getLocale() === 'en' ? 'en_US' : app()->getLocale()),
             'breadcrumbs' => $this->breadcrumbs,

@@ -13,6 +13,7 @@
 | Phone | {{ $brief->phone }} |
 | Country | {{ $brief->country }} |
 | Preferred contact | {{ $brief->preferred_contact }} |
+| Business | {{ \App\Services\BriefWizard::BUSINESS_STAGES[$brief->business_stage] ?? '—' }} |
 | Industry | {{ $brief->industry }} |
 | Slogan | {{ $brief->slogan }} |
 | Keyword | {{ $brief->keyword }} |

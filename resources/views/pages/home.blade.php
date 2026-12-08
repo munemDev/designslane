@@ -25,11 +25,12 @@
             </h1>
             <p class="hero__lead" data-hero-fade>Get a custom logo brief started in about 3 minutes — then our designers take it from there.</p>
 
-            <form class="hero-form" method="GET" action="{{ route('brief.start') }}" data-hero-fade>
+            <form class="hero-form" method="GET" action="{{ route('brief.start') }}" data-hero-fade data-hero-form>
                 <label for="business_name" class="visually-hidden">Your business name</label>
+                <input type="hidden" name="business_stage" value="" data-stage-input disabled>
                 <div class="hero-form__field">
                     <i class="bi bi-pencil hero-form__icon" aria-hidden="true"></i>
-                    <input id="business_name" name="business_name" type="text" placeholder="Enter your business name" maxlength="120" autocomplete="organization" required>
+                    <input id="business_name" name="business_name" type="text" placeholder="Enter your business name" maxlength="120" autocomplete="organization" required data-autofocus>
                     <button class="btn btn-brand hero-form__btn" type="submit">Get Started <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
                 </div>
                 <ul class="hero-form__notes">
@@ -66,7 +67,7 @@
     <div class="container">
         <div class="split">
             <div class="split__media" data-reveal>
-                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="1056"></div>
+                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}?v=2" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="1055"></div>
                 @if ($years = $stats->firstWhere('label', 'Years experience'))
                     <div class="split__badge"><strong>{{ $years->value }}{{ $years->suffix }}</strong>years shaping brands for startups &amp; established businesses</div>
                 @endif
@@ -275,4 +276,28 @@
 
 {{-- 11 — Contact --}}
 <x-contact-section class="pt-0" />
+
+{{-- Asked after the hero form is sent: new or existing business. Without JS the form goes straight to the brief. --}}
+<div class="modal fade stage-modal" id="stageModal" tabindex="-1" aria-labelledby="stageModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <button type="button" class="stage-modal__close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            <p class="eyebrow mb-2">One quick question</p>
+            <h2 class="stage-modal__title" id="stageModalTitle">Is <span data-stage-name>your business</span> a <em>new</em> or an <em>existing</em> business?</h2>
+            <p class="stage-modal__lead">It helps our designers know whether to create a first logo or refresh the one you have.</p>
+            <div class="stage-modal__options">
+                @foreach ([
+                    'new' => ['bi-rocket-takeoff', 'New business', 'Just starting out and need a first logo.'],
+                    'existing' => ['bi-shop', 'Existing business', 'Already trading and want a new or refreshed logo.'],
+                ] as $value => [$icon, $label, $hint])
+                    <button type="button" class="stage-option" data-stage="{{ $value }}">
+                        <span class="stage-option__icon" aria-hidden="true"><i class="bi {{ $icon }}"></i></span>
+                        <span class="stage-option__text"><strong>{{ $label }}</strong><small>{{ $hint }}</small></span>
+                        <i class="bi bi-arrow-right stage-option__go" aria-hidden="true"></i>
+                    </button>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
