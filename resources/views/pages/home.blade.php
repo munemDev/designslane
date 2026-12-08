@@ -66,7 +66,7 @@
     <div class="container">
         <div class="split">
             <div class="split__media" data-reveal>
-                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="1056"></div>
+                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}?v=2" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="1055"></div>
                 @if ($years = $stats->firstWhere('label', 'Years experience'))
                     <div class="split__badge"><strong>{{ $years->value }}{{ $years->suffix }}</strong>years shaping brands for startups &amp; established businesses</div>
                 @endif
