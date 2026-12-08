@@ -17,7 +17,7 @@ class PageController extends Controller
 {
     public function about(Seo $seo)
     {
-        $seo->set(['title' => 'About Us'])->breadcrumbs(['About' => null]);
+        $seo->set(['title' => 'About Us', 'page_type' => 'AboutPage'])->breadcrumbs(['About' => null]);
 
         return view('pages.about', [
             'services' => Service::query()->active()->get(),
@@ -29,14 +29,16 @@ class PageController extends Controller
 
     public function aiAgent(Seo $seo)
     {
-        $seo->set(['title' => 'AI Agent Services'])->breadcrumbs(['AI Agent' => null]);
+        $faqs = Faq::query()->group('ai-agent')->get();
+        $seo->set(['title' => 'AI Agent Services'])->breadcrumbs(['AI Agent' => null])->faqs($faqs)
+            ->schema(self::serviceSchema('AI agent development', 'AI agents for WhatsApp, Calendly, HubSpot and Shopify that automate support, lead capture and sales.', route('ai-agent')));
 
-        return view('pages.ai-agent', ['faqs' => Faq::query()->group('ai-agent')->get()]);
+        return view('pages.ai-agent', ['faqs' => $faqs]);
     }
 
     public function reviews(Seo $seo)
     {
-        $seo->set(['title' => 'Client Reviews'])->breadcrumbs(['Reviews' => null]);
+        $seo->set(['title' => 'Client Reviews', 'page_type' => 'CollectionPage'])->breadcrumbs(['Reviews' => null]);
 
         $testimonials = Testimonial::query()->active()->get();
 
@@ -49,11 +51,12 @@ class PageController extends Controller
 
     public function contact(Seo $seo, Request $request)
     {
-        $seo->set(['title' => 'Contact Us'])->breadcrumbs(['Contact' => null]);
+        $faqs = Faq::query()->group('contact')->get();
+        $seo->set(['title' => 'Contact Us', 'page_type' => 'ContactPage', 'canonical' => route('contact')])->breadcrumbs(['Contact' => null])->faqs($faqs);
         $preset = $request->query('service');
 
         return view('pages.contact', [
-            'faqs' => Faq::query()->group('contact')->get(),
+            'faqs' => $faqs,
             'projectType' => in_array($preset, \App\Models\Lead::PROJECT_TYPES, true) ? $preset : null,
         ]);
     }
@@ -61,7 +64,12 @@ class PageController extends Controller
     public function legal(Seo $seo, string $slug)
     {
         $page = Page::query()->where('slug', $slug)->where('is_active', true)->firstOrFail();
-        $seo->set(['title' => $page->title, 'description' => $page->subtitle ?: $page->title.' for '.site('brand_name').'.'])->breadcrumbs([$page->title => null]);
+        // Stored titles can read "Designslane — TERMS AND CONDITIONS"; the <title> gets a clean "Terms and Conditions".
+        $name = self::cleanTitle($page->title);
+        $seo->set([
+            'title' => $name,
+            'description' => $page->subtitle ?: 'Read the '.site('brand_name').' '.$name.': how it applies to our logo, branding, website and animation design services, and how to contact us with questions.',
+        ])->breadcrumbs([$name => null]);
 
         // Build a table of contents from <h2> headings and add ids to them
         $toc = [];
@@ -73,6 +81,44 @@ class PageController extends Controller
         }, (string) $page->body);
 
         return view('pages.legal', compact('page', 'toc', 'body'));
+    }
+
+    public static function cleanTitle(string $title): string
+    {
+        $brand = preg_quote((string) site('brand_name'), '/');
+        $title = trim(preg_replace('/^'.$brand.'\s*[—–:|-]\s*/iu', '', $title));
+
+        if ($title !== mb_strtoupper($title)) {
+            return $title;
+        }
+
+        // ALL CAPS → Title Case, keeping short joining words lower-case ("Terms and Conditions").
+        return preg_replace_callback('/(?<!^)\b(And|Or|Of|The|For|To|In|On|A|An)\b/', fn ($m) => strtolower($m[1]), ucwords(mb_strtolower($title)));
+    }
+
+    /** Schema.org Service provided by the organization (used for pages that sell a service). */
+    public static function serviceSchema(string $name, ?string $description, string $url, iterable $packages = []): array
+    {
+        $prices = collect($packages)->map(fn ($p) => $p->price_cents / 100)->filter();
+
+        return array_filter([
+            '@type' => 'Service',
+            '@id' => $url.'#service',
+            'name' => $name,
+            'serviceType' => $name,
+            'description' => $description,
+            'url' => $url,
+            'provider' => ['@id' => \App\Services\Seo::orgId()],
+            'areaServed' => 'Worldwide',
+            'offers' => $prices->isNotEmpty() ? [
+                '@type' => 'AggregateOffer',
+                'priceCurrency' => site('currency', 'USD'),
+                'lowPrice' => $prices->min(),
+                'highPrice' => $prices->max(),
+                'offerCount' => $prices->count(),
+                'url' => $url,
+            ] : null,
+        ]);
     }
 
     public function thankYou(Seo $seo, Request $request)

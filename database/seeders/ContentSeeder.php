@@ -324,18 +324,19 @@ class ContentSeeder extends Seeder
     private function seo(): void
     {
         $rows = [
+            // Titles stay under ~46 characters so "<title> | Designslane" fits in 60; descriptions aim for 140–160.
             '/' => ['Custom Logo Maker | Online Logo Maker', 'Need a custom logo maker that converts? Get a powerful, memorable logo built for growth and brand authority, start designing now with Designslane!'],
-            '/logo-design' => ['Custom Logo Design Services', 'Strategic, memorable custom logos that scale across print, digital platforms and social media. Packages from $49.'],
-            '/branding' => ['Brand Identity & Stationery Design', 'Business cards, letterheads, social covers and complete brand identity kits designed for consistency.'],
-            '/web-design' => ['Web Design & Development', 'Responsive, SEO-friendly websites that load fast and convert visitors into leads, bookings and sales.'],
-            '/animated-videos' => ['Animated Explainer Videos', '2D, 3D, whiteboard and explainer videos with script, storyboard and professional voice-over.'],
-            '/social-digital' => ['Social Media & Digital Design', 'Social media posts, ads and digital creatives that represent your brand consistently across channels.'],
-            '/portfolio' => ['Portfolio — Logos, Branding & Websites', 'Browse logo, branding, website and animated logo projects created by Designslane.'],
-            '/pricing' => ['Pricing & Packages', 'Logo, branding, website, video and bundle packages with transparent pricing.'],
-            '/reviews' => ['Client Reviews', 'Read verified client reviews of Designslane from Google, Trustpilot and more.'],
-            '/about' => ['About Us', 'Designslane builds strong visual identities—logo design, brand systems and digital experiences.'],
-            '/contact' => ['Contact Us', 'Share your project brief and receive a tailored proposal within 24 hours.'],
-            '/ai-agent' => ['AI Agent Services', 'AI agents for WhatsApp, Calendly, HubSpot and Shopify that automate support, lead capture and sales.'],
+            '/logo-design' => ['Custom Logo Design Services from $49', 'Custom logo design by professional designers: strategic, memorable marks that scale across print, web and social media. Logo packages start at just $49.'],
+            '/branding' => ['Brand Identity & Stationery Design', 'Brand identity kits with business cards, letterheads, envelopes, email signatures and social covers, designed to keep your brand consistent everywhere.'],
+            '/web-design' => ['Web Design & Development Services', 'Responsive, SEO-friendly website design and development that loads fast, works on every device and turns visitors into leads, bookings and sales.'],
+            '/animated-videos' => ['Animated Explainer Videos & Logo Animation', '2D, 3D, whiteboard and explainer videos plus animated logos, with script, storyboard and professional voice-over included. Bring your story to life.'],
+            '/social-digital' => ['Social Media & Digital Design Services', 'Social media posts, ad creatives and digital designs that keep your brand consistent across Instagram, Facebook, LinkedIn and every other channel.'],
+            '/portfolio' => ['Portfolio: Logos, Branding & Websites', 'Browse the Designslane portfolio of custom logo design, brand identity, website and animated logo projects created for startups and growing businesses.'],
+            '/pricing' => ['Logo, Branding & Website Design Pricing', 'Transparent pricing for logo design, branding, websites, video animation and combo packages. Compare what each plan includes and start your project today.'],
+            '/reviews' => ['Client Reviews & Testimonials', 'Read verified client reviews and video testimonials for Designslane from Google, Trustpilot and more, and see why businesses trust us with their brand.'],
+            '/about' => ['About Us: Logo, Branding & Web Design Studio', 'Designslane is a design studio building strong visual identities: custom logo design, brand systems, websites and animation for businesses of every size.'],
+            '/contact' => ['Contact Us: Get a Free Design Quote', 'Contact Designslane by phone, email or the project form. Share your brief for a logo, brand or website and receive a tailored proposal within 24 hours.'],
+            '/ai-agent' => ['AI Agent Development Services', 'Custom AI agents for WhatsApp, Calendly, HubSpot and Shopify that automate customer support, lead capture, bookings and sales for your business 24/7.'],
         ];
         foreach ($rows as $path => [$title, $desc]) {
             SeoMetadata::query()->updateOrCreate(['path' => $path], ['title' => $title, 'description' => $desc]);

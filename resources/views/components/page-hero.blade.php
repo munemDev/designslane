@@ -1,7 +1,7 @@
 @props(['eyebrow' => null, 'title', 'lead' => null, 'image' => null, 'visual' => null, 'crumbs' => []])
 <section {{ $attributes->class(['page-hero', 'page-hero--split' => $visual]) }}>
     @if ($image)
-        <div class="page-hero__media" aria-hidden="true"><img src="{{ asset(ltrim($image, '/')) }}" alt="" fetchpriority="high"></div>
+        <div class="page-hero__media" aria-hidden="true"><img src="{{ asset(ltrim($image, '/')) }}" alt="" {!! img_dims($image) !!} fetchpriority="high"></div>
     @endif
     <div class="container">
         <div class="page-hero__grid">

@@ -44,7 +44,7 @@
                             </div>
                         </div>
                         @if (! empty($b['image']))
-                            <div class="media-frame" style="aspect-ratio:16/10"><img src="{{ asset(ltrim($b['image'], '/')) }}" alt="{{ $b['title'] }} example" loading="lazy"></div>
+                            <div class="media-frame" style="aspect-ratio:16/10"><img src="{{ asset(ltrim($b['image'], '/')) }}" alt="{{ $b['title'] }} example" {!! img_dims($b['image']) !!} loading="lazy" decoding="async"></div>
                         @endif
                     </div>
                 </div>

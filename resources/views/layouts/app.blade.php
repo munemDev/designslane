@@ -7,15 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $seo['title'] }}</title>
     <meta name="description" content="{{ $seo['description'] }}">
-    <meta name="robots" content="{{ $seo['robots'] }}">
-    <link rel="canonical" href="{{ $seo['canonical'] }}">
-    <meta property="og:site_name" content="{{ site('brand_name') }}">
-    <meta property="og:type" content="{{ $seo['type'] }}">
-    <meta property="og:title" content="{{ $seo['title'] }}">
-    <meta property="og:description" content="{{ $seo['description'] }}">
-    <meta property="og:url" content="{{ $seo['canonical'] }}">
-    <meta property="og:image" content="{{ $seo['image'] }}">
-    <meta name="twitter:card" content="summary_large_image">
+    @include('partials.seo-meta')
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ site('color_ink') }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

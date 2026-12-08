@@ -315,7 +315,8 @@
 }
 
 // PROSE (legal pages) ---------------------------------------------------------
-.prose { max-width: 76ch; font-size: 1.02rem;
+.prose { max-width: 76ch; font-size: 1.02rem; overflow-wrap: break-word;
+    a { overflow-wrap: anywhere; }
     h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin: 2.75rem 0 1rem; }
     h3 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
     h4 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }

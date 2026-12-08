@@ -33,7 +33,8 @@
             @foreach ($steps as $n => $s)
                 <section class="qb-step" data-qb-step="{{ $n }}" aria-labelledby="qb-q-{{ $n }}">
                     <p class="qb-step__count"><span>{{ str_pad($n, 2, '0', STR_PAD_LEFT) }}</span> / {{ str_pad($total, 2, '0', STR_PAD_LEFT) }}</p>
-                    <h1 class="qb-step__q text-balance" id="qb-q-{{ $n }}">{!! $s['title'] !!}@if ($s['optional']) <span class="qb-step__opt">Optional</span>@endif</h1>
+                    @php($tag = $loop->first ? 'h1' : 'h2')
+                    <{{ $tag }} class="qb-step__q text-balance" id="qb-q-{{ $n }}">{!! $s['title'] !!}@if ($s['optional']) <span class="qb-step__opt">Optional</span>@endif</{{ $tag }}>
 
                     @switch($s['key'])
                         @case('business_name')

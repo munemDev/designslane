@@ -4,7 +4,7 @@
 <x-page-hero eyebrow="Legal" :title="e($page->title)" :lead="'Last updated '.$page->updated_at->format('F j, Y')" :crumbs="[$page->title => null]" />
 <section class="section">
     <div class="container">
-        <div class="row g-5">
+        <div class="row gx-4 gx-lg-5 gy-5">
             @if (count($toc) > 2)
                 <aside class="col-lg-3 d-none d-lg-block">
                     <nav class="toc" aria-label="On this page">

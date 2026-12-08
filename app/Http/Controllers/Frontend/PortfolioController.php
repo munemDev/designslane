@@ -30,7 +30,12 @@ class PortfolioController extends Controller
             ]);
         }
 
-        $seo->set(['title' => $category ? $category->name.' Portfolio' : 'Portfolio — Logos, Branding & Websites'])
+        $seo->set([
+            'title' => $category ? $category->name.' Portfolio' : 'Portfolio — Logos, Branding & Websites',
+            'page_type' => 'CollectionPage',
+            // Filtered and paginated views are variations of the same gallery.
+            'canonical' => route('portfolio', array_filter(['category' => $category?->slug])),
+        ])
             ->breadcrumbs(['Portfolio' => null]);
 
         return view('pages.portfolio', [

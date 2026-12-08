@@ -23,3 +23,27 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# ---------------------------------------------------------------------------
+# Performance: compression and browser caching (Apache; ignored if the module is off).
+# Vite bundles in /build have content hashes in their names, so they are cached for a
+# year as immutable. Images, fonts and video get 30 days. HTML (index.php) is not cached.
+# ---------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml font/ttf application/vnd.ms-fontobject
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml font/ttf application/vnd.ms-fontobject
+</IfModule>
+
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <ElseIf "%{REQUEST_URI} =~ m#^/assets/.+\.(webp|avif|png|jpe?g|gif|svg|ico|woff2?|mp4|webm)$#">
+        Header set Cache-Control "public, max-age=2592000"
+    </ElseIf>
+    <If "%{REQUEST_URI} =~ m#^/(favicon\.(ico|svg)|apple-touch-icon\.png)$#">
+        Header set Cache-Control "public, max-age=2592000"
+    </If>
+</IfModule>

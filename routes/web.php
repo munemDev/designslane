@@ -39,6 +39,7 @@ Route::get('/blog', fn () => redirect()->away(site('blog_url')))->name('blog');
 // SEO
 Route::get('/sitemap.xml', [Frontend\SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [Frontend\SeoController::class, 'robots'])->name('robots');
+Route::get('/llms.txt', [Frontend\SeoController::class, 'llms'])->name('llms');
 
 // Legacy reference URLs (301)
 Route::get('/{legacy}.php', [Frontend\LegacyRedirectController::class, 'handle'])->where('legacy', '[A-Za-z0-9_-]+');

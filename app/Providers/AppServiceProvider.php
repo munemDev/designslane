@@ -37,8 +37,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('brief-start', fn (Request $request) => Limit::perHour(30)->by($request->ip()));
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(5)->by($request->ip().'|'.$request->input('email')));
 
-        View::composer(['layouts.app', 'partials.*'], function ($view) {
-            $view->with('navServices', $this->navServices());
+        // The composer fires for every partial; resolve the nav list once per request.
+        $navServices = null;
+        View::composer(['layouts.app', 'partials.*'], function ($view) use (&$navServices) {
+            $view->with('navServices', $navServices ??= $this->navServices());
         });
     }
 

@@ -15,7 +15,7 @@ test('homepage business name opens the brief on the slogan and the six steps sub
     const shot = async (n) => shots && page.screenshot({ path: `${shots}/step-${n}.png` });
 
     // Step 2 first, company already filled in
-    await expect(active.locator('h1')).toContainText('slogan');
+    await expect(active.locator('.qb-step__q')).toContainText('slogan');
     await expect(page.locator('[data-qb-current]')).toHaveText('2');
     await shot(2);
     await page.click('[data-qb-prev]');
@@ -27,12 +27,12 @@ test('homepage business name opens the brief on the slogan and the six steps sub
     await page.keyboard.press('Enter');
 
     // Industry: choosing one moves on by itself
-    await expect(active.locator('h1')).toContainText('industry');
+    await expect(active.locator('.qb-step__q')).toContainText('industry');
     await shot(3);
     await page.selectOption('#industry', 'technology');
 
     // Five words is required
-    await expect(active.locator('h1')).toContainText('five words');
+    await expect(active.locator('.qb-step__q')).toContainText('five words');
     await next.click();
     await expect(active.locator('[data-qb-error]')).toBeVisible();
     await shot(4);
@@ -40,7 +40,7 @@ test('homepage business name opens the brief on the slogan and the six steps sub
     await next.click();
 
     // Email is required and must be valid
-    await expect(active.locator('h1')).toContainText('email');
+    await expect(active.locator('.qb-step__q')).toContainText('email');
     await active.locator('#email').fill('not-an-email');
     await next.click();
     await expect(active.locator('[data-qb-error]')).toContainText('valid email');
@@ -49,7 +49,7 @@ test('homepage business name opens the brief on the slogan and the six steps sub
     await next.click();
 
     // Phone is optional; the arrow becomes "Send brief"
-    await expect(active.locator('h1')).toContainText('phone');
+    await expect(active.locator('.qb-step__q')).toContainText('phone');
     await expect(next).toHaveClass(/is-submit/);
     await page.selectOption('#phone_code', { label: '+44 United Kingdom' });
     await active.locator('#phone').fill('7700 900123');

@@ -47,7 +47,7 @@ return [
 
     // SEO
     'seo_title_suffix' => env('SEO_TITLE_SUFFIX', ' | Designslane'),
-    'seo_description' => env('SEO_DESCRIPTION', 'Custom logo design, brand identity, websites and animated videos by Designslane. Start your logo brief in minutes.'),
+    'seo_description' => env('SEO_DESCRIPTION') ?: 'Custom logo design, brand identity, websites and animated videos by Designslane. Start your logo brief in minutes.',
     'og_image' => env('SEO_OG_IMAGE', '/assets/images/brand/og-default.png'),
 
     // When false the site sends noindex everywhere (staging). Only enable for the approved production launch.

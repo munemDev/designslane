@@ -13,7 +13,7 @@ class PackageCategory extends Model
 
     public function packages()
     {
-        return $this->hasMany(Package::class)->orderBy('sort');
+        return $this->hasMany(Package::class)->orderBy('sort')->chaperone('category');
     }
 
     public function activePackages()

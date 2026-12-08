@@ -16,22 +16,18 @@ class HomeController extends Controller
     public function index(Seo $seo)
     {
         $seo->set(['title' => 'Custom Logo Maker | Online Logo Maker']);
-        $seo->schema([
-            '@context' => 'https://schema.org',
-            '@type' => 'WebSite',
-            'name' => site('brand_name'),
-            'url' => url('/'),
-        ]);
+        $faqs = Faq::query()->group('home')->get();
+        $seo->faqs($faqs);
 
         return view('pages.home', [
             'services' => Service::query()->active()->get(),
             'showcase' => $this->showcase(),
             'stats' => Stat::query()->active()->get(),
-            'pricing' => PackageCategory::query()->active()->where('show_on_home', true)->with('activePackages.category')->get(),
+            'pricing' => PackageCategory::query()->active()->where('show_on_home', true)->with('activePackages')->get(),
             'videoTestimonials' => Testimonial::query()->active()->where('platform', 'video')->whereNotNull('video')->get(),
             'testimonials' => Testimonial::query()->active()->where('is_featured', true)->whereNotNull('body')->limit(8)->get(),
             'platforms' => ReviewPlatform::query()->active()->get(),
-            'faqs' => Faq::query()->group('home')->get(),
+            'faqs' => $faqs,
         ]);
     }
 
