@@ -66,7 +66,7 @@
     <div class="container">
         <div class="split">
             <div class="split__media" data-reveal>
-                <div class="media-frame"><img src="{{ asset('assets/images/generated/studio-designer.webp') }}" alt="A {{ site('brand_name') }} designer refining a logo in vector software, with pencil sketches and colour swatches on the desk" loading="lazy" width="1120" height="1400" data-parallax="30"></div>
+                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="896"></div>
                 @if ($years = $stats->firstWhere('label', 'Years experience'))
                     <div class="split__badge"><strong>{{ $years->value }}{{ $years->suffix }}</strong>years shaping brands for startups &amp; established businesses</div>
                 @endif
@@ -200,13 +200,14 @@
         </ol>
 
         <div class="zig-cta" data-reveal>
-            <div>
-                <strong>Ready when you are.</strong>
+            <span class="zig-cta__icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
+            <div class="zig-cta__copy">
+                <strong>Ready when you <em>are.</em></strong>
                 <span>Most clients finish the brief in about three minutes.</span>
             </div>
             <div class="zig-cta__actions">
-                <a class="btn btn-brand btn-lg" href="{{ route('brief.start') }}">Start your brief <i class="bi bi-arrow-right"></i></a>
-                <a class="btn btn-ghost btn-lg" href="#pricing">View packages</a>
+                <a class="btn btn-lg zig-cta__primary" href="{{ route('brief.start') }}">Start your brief <i class="bi bi-arrow-right"></i></a>
+                <a class="btn btn-lg zig-cta__ghost" href="#pricing">View packages</a>
             </div>
         </div>
     </div>
