@@ -15,7 +15,7 @@
 
     <div class="container footer-inner">
         <div class="footer-top">
-            <p class="footer-hero__title">Okay, let’s make your brand <em>unforgettable.</em></p>
+            <p class="footer-hero__title"><span class="footer-hero__line">Okay, let’s make your brand</span> <em>unforgettable.</em></p>
 
             <div class="footer-cta">
                 <a class="footer-talk" href="{{ route('brief.start') }}">

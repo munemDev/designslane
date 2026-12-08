@@ -66,7 +66,7 @@
     <div class="container">
         <div class="split">
             <div class="split__media" data-reveal>
-                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="896"></div>
+                <div class="team-cutout"><img src="{{ asset('assets/images/generated/about-team.webp') }}" alt="The {{ site('brand_name') }} creative team smiling together behind a laptop" loading="lazy" decoding="async" width="1200" height="1056"></div>
                 @if ($years = $stats->firstWhere('label', 'Years experience'))
                     <div class="split__badge"><strong>{{ $years->value }}{{ $years->suffix }}</strong>years shaping brands for startups &amp; established businesses</div>
                 @endif
@@ -88,33 +88,32 @@
 </section>
 
 {{-- 04 — Services --}}
-{{-- One real client project per service, shown whole (homepage presentation only). --}}
+{{-- Styled scene per service + a short promise line (homepage presentation only). --}}
 @php($svcMedia = [
-    'logo-design' => ['src' => 'showcase/logo-10-sm.webp', 'w' => 760, 'h' => 545, 'tint' => '255, 140, 0', 'label' => 'Ownage Ink'],
-    'branding' => ['src' => 'showcase/branding-01-sm.webp', 'w' => 760, 'h' => 545, 'tint' => '56, 189, 248', 'label' => 'Storybooks School'],
-    'web-design' => ['src' => 'showcase/web-02-sm.webp', 'w' => 760, 'h' => 545, 'tint' => '244, 114, 182', 'label' => 'Get Mad Offroad'],
-    'animated-videos' => ['src' => 'portfolio/animation/animation-02.gif', 'w' => 960, 'h' => 540, 'tint' => '96, 165, 250', 'label' => 'Basetap · animated logo'],
-    'social-digital' => ['src' => 'showcase/web-06-sm.webp', 'w' => 760, 'h' => 545, 'tint' => '59, 130, 246', 'label' => 'Furagu'],
+    'logo-design' => ['img' => 'svc-scene-logo', 'line' => 'A mark people remember at a glance'],
+    'branding' => ['img' => 'svc-scene-branding', 'line' => 'One identity across every touchpoint'],
+    'web-design' => ['img' => 'svc-scene-web', 'line' => 'Websites built to look sharp and load fast'],
+    'animated-videos' => ['img' => 'svc-scene-motion', 'line' => 'Logos and stories brought to life'],
+    'social-digital' => ['img' => 'svc-scene-social', 'line' => 'Scroll-stopping social creative'],
 ])
-<section class="section section--dark" aria-labelledby="services-title">
+<section class="section section--paper2" aria-labelledby="services-title">
     <div class="container">
         <x-section-head eyebrow="What we offer" index="02" title="Services tailored for your <em>brand.</em>" lead="From concept sketches to launch-ready digital assets — logo design, brand identity, websites, animation and social creative under one roof." id="services-title" />
-        <ul class="svc-bento">
+        <ul class="svc-grid">
             @foreach ($services as $i => $svc)
                 @php($m = $svcMedia[$svc->slug] ?? null)
-                <li class="svc-card {{ $i < 2 ? 'svc-card--lg' : '' }}" data-reveal data-reveal-delay="{{ ($i % 3) * 80 }}">
+                <li class="svc-tile {{ $i > 2 ? 'svc-tile--wide' : '' }}" data-reveal data-reveal-delay="{{ ($i % 3) * 80 }}">
                     <a href="{{ $svc->url() }}">
                         @if ($m)
-                            <span class="svc-card__media" style="--tint: {{ $m['tint'] }}" aria-hidden="true">
-                                <img src="{{ asset('assets/images/'.$m['src']) }}" alt="" width="{{ $m['w'] }}" height="{{ $m['h'] }}" loading="lazy" decoding="async">
-                                <span class="svc-card__credit">{{ $m['label'] }}</span>
+                            <span class="svc-tile__media" aria-hidden="true">
+                                <img src="{{ asset('assets/images/generated/'.$m['img'].'.webp') }}" alt="" width="1200" height="711" loading="lazy" decoding="async">
                             </span>
                         @endif
-                        <span class="svc-card__body">
-                            <span class="svc-card__num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                            <span class="svc-card__title">{{ $svc->title }}</span>
-                            <span class="svc-card__text">{{ $svc->summary }}</span>
-                            <span class="svc-card__more">Explore {{ \Illuminate\Support\Str::lower($svc->title) }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                        <span class="svc-tile__body">
+                            <span class="svc-tile__eyebrow">{{ $svc->title }}</span>
+                            <span class="svc-tile__title">{{ $m['line'] ?? $svc->title }}</span>
+                            <span class="svc-tile__text">{{ $svc->summary }}</span>
+                            <span class="svc-tile__more">Explore <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                         </span>
                     </a>
                 </li>
@@ -223,14 +222,28 @@
 </section>
 
 {{-- 09 — Testimonials --}}
-<section class="section section--dark" aria-labelledby="reviews-title">
+<section class="section section--paper2 reviews-home" aria-labelledby="reviews-title">
     <div class="container">
-        <x-section-head eyebrow="Testimonials" index="06" title="Client <em>feedback.</em>" id="reviews-title">
-            <x-platforms :platforms="$platforms" />
-        </x-section-head>
+        <x-section-head eyebrow="Testimonials" index="06" title="Client <em>feedback.</em>" lead="Real words from founders and teams we have designed for — on video and in writing." id="reviews-title" />
+
+        @if ($platforms->isNotEmpty())
+            <ul class="rating-strip" aria-label="Ratings on review platforms" data-reveal>
+                @foreach ($platforms as $p)
+                    <li>
+                        <a href="{{ $p->url }}" target="_blank" rel="noopener">
+                            <span class="rating-strip__icon" aria-hidden="true">{{ mb_substr($p->name, 0, 1) }}</span>
+                            <span class="rating-strip__text">
+                                <strong>{{ $p->name }}</strong>
+                                <span><span class="rating-strip__stars" aria-hidden="true">★★★★★</span> {{ \Illuminate\Support\Str::match('/\d(?:\.\d)?/', (string) $p->rating_label) ?: $p->rating_label }}</span>
+                            </span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
 
         @if ($videoTestimonials->isNotEmpty())
-            <div class="row g-3 mb-4">
+            <div class="row g-3 g-lg-4 reviews-home__videos">
                 @foreach ($videoTestimonials as $t)
                     <div class="col-6 col-lg-3" data-reveal data-reveal-delay="{{ $loop->index * 80 }}"><x-video-card :t="$t" /></div>
                 @endforeach
@@ -238,8 +251,8 @@
         @endif
 
         @if ($testimonials->isNotEmpty())
-            <div class="d-flex justify-content-between align-items-end mb-3 mt-5">
-                <h3 class="h4 mb-0">What clients write about us</h3>
+            <div class="reviews-home__bar">
+                <h3 class="reviews-home__subtitle">What clients write about us</h3>
                 <div class="swiper-controls">
                     <button class="swiper-btn" type="button" data-swiper-prev="home-reviews" aria-label="Previous reviews"><i class="bi bi-arrow-left"></i></button>
                     <button class="swiper-btn" type="button" data-swiper-next="home-reviews" aria-label="Next reviews"><i class="bi bi-arrow-right"></i></button>
@@ -252,7 +265,7 @@
                     @endforeach
                 </div>
             </div>
-            <p class="mt-4 mb-0"><a class="link-arrow" href="{{ route('reviews') }}">Read all reviews <i class="bi bi-arrow-right"></i></a></p>
+            <p class="mt-4 mb-0 text-center"><a class="link-arrow" href="{{ route('reviews') }}">Read all reviews <i class="bi bi-arrow-right"></i></a></p>
         @endif
     </div>
 </section>
