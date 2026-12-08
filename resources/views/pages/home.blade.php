@@ -167,11 +167,11 @@
 
 {{-- 07 — Process --}}
 @php($journey = [
-    ['alt' => 'Illustration: our cat designer filling in the design brief on a laptop', 'meta' => 'About 3 minutes', 'title' => 'Share your requirements', 'text' => 'Start the logo brief or send us your project details — business name, industry and what makes you different.'],
-    ['alt' => 'Illustration: the cat choosing colours and shapes from a palette', 'meta' => 'Style · colour · references', 'title' => 'Select your design direction', 'text' => 'Pick logo type, style, colours and references so our designers start in exactly the right place.'],
-    ['alt' => 'Illustration: the cat sketching three logo concepts with a lightbulb idea', 'meta' => '3–5 business days', 'title' => 'Receive initial concepts', 'text' => 'Real designers craft multiple custom concepts for you to compare side by side.'],
-    ['alt' => 'Illustration: the cat reviewing a logo through a magnifying glass with sticky notes', 'meta' => 'Revisions in your package', 'title' => 'Review and refine', 'text' => 'Tell us what you love and what to change — we refine your favourite until it feels right.'],
-    ['alt' => 'Illustration: the cat celebrating with a box of final logo files', 'meta' => 'AI · EPS · SVG · PNG · PDF', 'title' => 'Receive final deliverables', 'text' => 'Every source and web file, ready for print and screen, with 100% ownership.'],
+    ['alt' => 'A business owner filling in the design brief on her laptop', 'meta' => 'About 3 minutes', 'title' => 'Share your requirements', 'text' => 'Start the logo brief or send us your project details — business name, industry and what makes you different.'],
+    ['alt' => 'Two designers choosing brand colours from a swatch fan', 'meta' => 'Style · colour · references', 'title' => 'Select your design direction', 'text' => 'Pick logo type, style, colours and references so our designers start in exactly the right place.'],
+    ['alt' => 'A designer sketching logo concepts on a pen display', 'meta' => '3–5 business days', 'title' => 'Receive initial concepts', 'text' => 'Real designers craft multiple custom concepts for you to compare side by side.'],
+    ['alt' => 'A designer and client reviewing printed logo concepts', 'meta' => 'Revisions in your package', 'title' => 'Review and refine', 'text' => 'Tell us what you love and what to change — we refine your favourite until it feels right.'],
+    ['alt' => 'The team celebrating a finished brand delivery', 'meta' => 'AI · EPS · SVG · PNG · PDF', 'title' => 'Receive final deliverables', 'text' => 'Every source and web file, ready for print and screen, with 100% ownership.'],
 ])
 <section class="section" aria-labelledby="process-title">
     <div class="container">
@@ -181,7 +181,7 @@
             @foreach ($journey as $i => $step)
                 <li class="zig__row {{ $i % 2 ? 'zig__row--flip' : '' }}">
                     <figure class="zig__media" data-reveal>
-                        <img src="{{ asset('assets/images/process/step-'.($i + 1).'.webp') }}" alt="{{ $step['alt'] }}" width="1200" height="900" loading="lazy" decoding="async">
+                        <img src="{{ asset('assets/images/process/step-'.($i + 1).'.webp') }}" alt="{{ $step['alt'] }}" width="1100" height="880" loading="lazy" decoding="async">
                     </figure>
                     <div class="zig__copy" data-reveal data-reveal-delay="120">
                         <span class="zig__num" aria-hidden="true">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
