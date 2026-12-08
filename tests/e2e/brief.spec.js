@@ -3,21 +3,18 @@ import { test, expect } from '@playwright/test';
 const unique = () => `E2E Co ${Date.now()}`;
 const shots = process.env.BRIEF_SHOTS; // optional folder for step screenshots
 
-test('homepage business name asks new or existing, then the six steps submit', async ({ page, isMobile }) => {
+test('visitor answers new or existing, then the homepage name opens the six-step brief', async ({ page }) => {
     const name = unique();
     await page.goto('/');
-    // Desktop: the business name field has focus on load (phones skip it so the keyboard stays closed)
-    if (isMobile) await expect(page.locator('#business_name')).not.toBeFocused();
-    else await expect(page.locator('#business_name')).toBeFocused();
-    await page.fill('#business_name', name);
-    await page.keyboard.press('Enter');
 
-    // Popup: new or existing business
+    // Popup on arrival: answering is the only way to close it
     const modal = page.locator('#stageModal');
     await expect(modal).toBeVisible();
-    await expect(modal.locator('[data-stage-name]')).toHaveText(name);
-    await expect(modal.locator('[data-stage="new"]')).toBeFocused();
     await modal.locator('[data-stage="existing"]').click();
+    await expect(modal).toBeHidden();
+
+    await page.fill('#business_name', name);
+    await page.locator('#business_name').press('Enter');
     await expect(page).toHaveURL(/logo-maker\?business_stage=existing&business_name=/);
 
     const active = page.locator('.qb-step.is-active');
@@ -76,17 +73,6 @@ test('homepage business name asks new or existing, then the six steps submit', a
 
     await expect(page).toHaveURL(/thank-you$/);
     await expect(page.locator('h1')).toContainText(name);
-});
-
-test('closing the business popup returns to the name field', async ({ page }) => {
-    await page.goto('/');
-    await page.fill('#business_name', 'Popup Co');
-    await page.click('.hero-form button[type=submit]');
-    await expect(page.locator('#stageModal [data-stage=new]')).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#stageModal')).toBeHidden();
-    await expect(page.locator('#business_name')).toBeFocused();
-    await expect(page).toHaveURL(/\/$/);
 });
 
 test('brief works without JavaScript as one form', async ({ browser }) => {

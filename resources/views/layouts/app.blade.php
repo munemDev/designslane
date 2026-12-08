@@ -38,6 +38,9 @@
     @include('partials.footer')
     @include('partials.lightbox')
     @include('partials.float-actions')
+    @unless (request()->routeIs('thank-you'))
+        @include('partials.stage-modal')
+    @endunless
     @include('partials.chat')
     @stack('scripts')
 </body>

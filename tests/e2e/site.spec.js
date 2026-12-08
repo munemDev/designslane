@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+// These tests browse as a visitor who has already answered the "new or existing business?"
+// popup (stage-popup.spec.js covers the popup itself).
+test.beforeEach(async ({ context }) => {
+    await context.addInitScript(() => localStorage.setItem('ds.businessStage', 'new'));
+});
+
 test('header navigation reaches main pages with the Designslane brand', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop navigation');
     await page.goto('/');

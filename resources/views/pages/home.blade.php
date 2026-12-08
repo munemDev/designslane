@@ -277,27 +277,4 @@
 {{-- 11 — Contact --}}
 <x-contact-section class="pt-0" />
 
-{{-- Asked after the hero form is sent: new or existing business. Without JS the form goes straight to the brief. --}}
-<div class="modal fade stage-modal" id="stageModal" tabindex="-1" aria-labelledby="stageModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <button type="button" class="stage-modal__close" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-            <p class="eyebrow mb-2">One quick question</p>
-            <h2 class="stage-modal__title" id="stageModalTitle">Is <span data-stage-name>your business</span> a <em>new</em> or an <em>existing</em> business?</h2>
-            <p class="stage-modal__lead">It helps our designers know whether to create a first logo or refresh the one you have.</p>
-            <div class="stage-modal__options">
-                @foreach ([
-                    'new' => ['bi-rocket-takeoff', 'New business', 'Just starting out and need a first logo.'],
-                    'existing' => ['bi-shop', 'Existing business', 'Already trading and want a new or refreshed logo.'],
-                ] as $value => [$icon, $label, $hint])
-                    <button type="button" class="stage-option" data-stage="{{ $value }}">
-                        <span class="stage-option__icon" aria-hidden="true"><i class="bi {{ $icon }}"></i></span>
-                        <span class="stage-option__text"><strong>{{ $label }}</strong><small>{{ $hint }}</small></span>
-                        <i class="bi bi-arrow-right stage-option__go" aria-hidden="true"></i>
-                    </button>
-                @endforeach
-            </div>
-        </div>
-    </div>
-</div>
 @endsection
