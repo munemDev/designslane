@@ -330,12 +330,12 @@ class ContentSeeder extends Seeder
             '/web-design' => ['Web Design & Development', 'Responsive, SEO-friendly websites that load fast and convert visitors into leads, bookings and sales.'],
             '/animated-videos' => ['Animated Explainer Videos', '2D, 3D, whiteboard and explainer videos with script, storyboard and professional voice-over.'],
             '/social-digital' => ['Social Media & Digital Design', 'Social media posts, ads and digital creatives that represent your brand consistently across channels.'],
-            '/portfolio' => ['Portfolio — Logos, Branding & Websites', 'Browse logo, branding, website and animated logo projects created by Designslane.'],
-            '/pricing' => ['Pricing & Packages', 'Logo, branding, website, video and bundle packages with transparent pricing.'],
-            '/reviews' => ['Client Reviews', 'Read verified client reviews of Designslane from Google, Trustpilot and more.'],
-            '/about' => ['About Us', 'Designslane builds strong visual identities—logo design, brand systems and digital experiences.'],
-            '/contact' => ['Contact Us', 'Share your project brief and receive a tailored proposal within 24 hours.'],
-            '/ai-agent' => ['AI Agent Services', 'AI agents for WhatsApp, Calendly, HubSpot and Shopify that automate support, lead capture and sales.'],
+            '/portfolio' => ['Portfolio — Logos, Branding & Websites', 'Browse custom logo, brand identity, website and animated logo projects by Designslane. Filter by category and see the work before you start your brief.'],
+            '/pricing' => ['Logo, Branding & Website Pricing', 'Compare logo design, branding, website, video and bundle packages from $49. Clear prices, what each package includes, and a brief that takes minutes.'],
+            '/reviews' => ['Client Reviews', 'Read what clients say about Designslane logo design, branding and website projects, with reviews from Google, Trustpilot and other platforms.'],
+            '/about' => ['About Us', 'Meet Designslane: a creative team designing custom logos, brand identities, websites and animated videos for startups and growing businesses.'],
+            '/contact' => ['Contact Us', 'Tell us about your logo, branding or website project. Send a message, call or chat with the Designslane team and get a tailored proposal.'],
+            '/ai-agent' => ['AI Agent Services', 'AI agents for WhatsApp, Calendly, HubSpot and Shopify that answer customers, capture leads and book calls, built and set up by Designslane.'],
         ];
         foreach ($rows as $path => [$title, $desc]) {
             SeoMetadata::query()->updateOrCreate(['path' => $path], ['title' => $title, 'description' => $desc]);

@@ -18,6 +18,9 @@ class BriefWizard
 {
     public const LAST = 9;
 
+    /** Answers to the homepage "new or existing business?" popup. */
+    public const BUSINESS_STAGES = ['new' => 'New business', 'existing' => 'Existing business'];
+
     public const CONTACT_STEP = 8;
 
     public const SKIPPABLE = [2, 3, 4, 5, 6, 7];
@@ -105,6 +108,7 @@ class BriefWizard
     {
         return [
             'business_name' => ['required', 'string', 'max:120'],
+            'business_stage' => ['nullable', Rule::in(array_keys(self::BUSINESS_STAGES))],
             'slogan' => ['nullable', 'string', 'max:160'],
             'industry' => ['nullable', Rule::in(array_keys(self::industries()))],
             'keyword' => ['required', 'string', 'max:120'],
@@ -254,7 +258,7 @@ class BriefWizard
         $inspiration = $brief->inspiration_items ? PortfolioItem::query()->whereIn('id', $brief->inspiration_items)->pluck('title')->implode(', ') : null;
 
         return [
-            1 => ['Business name' => $brief->business_name, 'Slogan' => $brief->slogan, 'Industry' => self::industries()[$brief->industry] ?? null, 'Keyword' => $brief->keyword, 'Description' => $brief->description],
+            1 => ['Business name' => $brief->business_name, 'Business' => self::BUSINESS_STAGES[$brief->business_stage] ?? null,'Slogan' => $brief->slogan, 'Industry' => self::industries()[$brief->industry] ?? null, 'Keyword' => $brief->keyword, 'Description' => $brief->description],
             2 => ['Logo types' => $labels($brief->logo_types, self::LOGO_TYPES)],
             3 => ['Styles' => $labels($brief->styles, self::STYLES)],
             4 => ['Palettes' => $labels($brief->colors, self::PALETTES), 'Custom colours' => $brief->custom_colors],

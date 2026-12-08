@@ -75,6 +75,27 @@ class BriefFlowTest extends TestCase
         $this->assertNull($brief->phone);
     }
 
+    public function test_business_stage_from_the_homepage_popup_is_carried_and_stored(): void
+    {
+        $this->get('/logo-maker?business_name=Acme&business_stage=existing')
+            ->assertOk()->assertSee('name="business_stage" value="existing"', false);
+        $this->get('/logo-maker?business_name=Acme&business_stage=bogus')
+            ->assertOk()->assertSee('name="business_stage" value=""', false);
+
+        Mail::fake();
+        $this->post('/logo-maker', $this->answers(['business_stage' => 'new']))->assertRedirect(route('thank-you'));
+        $this->assertSame('new', Brief::query()->latest('id')->value('business_stage'));
+
+        $this->post('/logo-maker', $this->answers(['business_stage' => 'bogus']))->assertSessionHasErrors('business_stage');
+    }
+
+    public function test_pages_are_noindex_nofollow_until_the_site_is_made_indexable(): void
+    {
+        $this->get('/')->assertHeader('X-Robots-Tag', 'noindex, nofollow')->assertSee('content="noindex, nofollow"', false);
+        $this->get('/robots.txt')->assertSee('Disallow: /');
+        $this->get('/sitemap.xml')->assertOk()->assertDontSee('/logo-maker');
+    }
+
     public function test_required_answers_are_validated(): void
     {
         $this->post('/logo-maker', $this->answers(['business_name' => '', 'keyword' => '', 'email' => 'not-an-email']))

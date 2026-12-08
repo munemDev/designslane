@@ -18,7 +18,6 @@ class SeoController extends Controller
             ['loc' => route('about'), 'priority' => '0.6'],
             ['loc' => route('contact'), 'priority' => '0.7'],
             ['loc' => route('ai-agent'), 'priority' => '0.6'],
-            ['loc' => route('brief.start'), 'priority' => '0.8'],
         ]);
         Service::query()->active()->get()->each(fn ($s) => $urls->push(['loc' => $s->url(), 'priority' => '0.9', 'lastmod' => $s->updated_at]));
         Page::query()->where('is_active', true)->get()->each(fn ($p) => $urls->push(['loc' => route('legal', $p->slug), 'priority' => '0.3', 'lastmod' => $p->updated_at]));

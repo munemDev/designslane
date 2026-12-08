@@ -29,12 +29,14 @@ class BriefController extends Controller
         $seo->set(['title' => 'Logo Maker — Start Your Design Brief', 'description' => 'Answer six quick questions about your business and our designers will create custom logo concepts for you.']);
 
         $name = mb_substr(trim((string) $request->query('business_name')), 0, 120);
+        $stage = (string) $request->query('business_stage');
 
         return view('brief.quick', [
             'steps' => BriefWizard::QUICK_STEPS,
             'industries' => BriefWizard::industries(),
             'dialCodes' => BriefWizard::DIAL_CODES,
             'prefill' => $name,
+            'stage' => array_key_exists($stage, BriefWizard::BUSINESS_STAGES) ? $stage : null,
             'startStep' => $name !== '' ? 2 : 1,
         ]);
     }
@@ -57,6 +59,7 @@ class BriefController extends Controller
             'current_step' => count(BriefWizard::QUICK_STEPS),
             'furthest_step' => count(BriefWizard::QUICK_STEPS),
             'business_name' => $clean($data['business_name']),
+            'business_stage' => $data['business_stage'] ?? null,
             'slogan' => $clean($data['slogan'] ?? null),
             'industry' => $clean($data['industry'] ?? null),
             'keyword' => $clean($data['keyword']),

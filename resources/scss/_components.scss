@@ -124,3 +124,12 @@ textarea.form-control { min-height: 140px; resize: vertical; }
 .float-btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 1.4rem; box-shadow: var(--sh-md); background: var(--c-ink); border: 0;
     &--wa { background: #25d366; } &:hover { color: #fff; transform: translateY(-2px); }
 }
+
+// Touch targets: on phones/tablets give small text links a finger-sized hit area (≥ 32px tall)
+// without changing how they look.
+@media (pointer: coarse), (max-width: 767.98px) {
+    .footer-cols li > a, .footer-bottom a, .page-hero nav li > a, .price-card li a { display: inline-flex; align-items: center; min-height: 32px; }
+    .footer-cols ul { row-gap: 0; }
+    .price-card__more { display: flex; align-items: center; min-height: 44px; margin-top: -1.35rem; margin-bottom: .9rem; }
+    :where(main, .site-footer) :is(a[href^="tel:"], a[href^="mailto:"]):not([hidden]) { display: inline-flex; align-items: center; min-height: 32px; }
+}

@@ -59,7 +59,7 @@ class Seo
             'description' => $override['description'] ?? $this->data['description'] ?? site('seo_description'),
             'image' => site_asset($override['og_image'] ?? $this->data['image'] ?? site('og_image')),
             'canonical' => $this->data['canonical'] ?? url()->current(),
-            'robots' => $noindex ? 'noindex, nofollow' : 'index, follow',
+            'robots' => $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
             'type' => $this->data['type'] ?? 'website',
             'breadcrumbs' => $this->breadcrumbs,
             'schemas' => array_merge([$this->organizationSchema()], $this->breadcrumbSchema(), $this->schemas),

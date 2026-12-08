@@ -12,6 +12,7 @@ use App\Models\Stat;
 use App\Models\Testimonial;
 use App\Services\Seo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -61,7 +62,10 @@ class PageController extends Controller
     public function legal(Seo $seo, string $slug)
     {
         $page = Page::query()->where('slug', $slug)->where('is_active', true)->firstOrFail();
-        $seo->set(['title' => $page->title, 'description' => $page->subtitle ?: $page->title.' for '.site('brand_name').'.'])->breadcrumbs([$page->title => null]);
+        // A one-line subtitle is too thin for a meta description: lead with it, then the opening of the page.
+        $intro = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $page->body))));
+        $description = Str::limit(trim(($page->subtitle ? rtrim($page->subtitle, '. ').'. ' : '').$intro) ?: $page->title.' for '.site('brand_name').'.', 155, '…');
+        $seo->set(['title' => $page->title, 'description' => $description])->breadcrumbs([$page->title => null]);
 
         // Build a table of contents from <h2> headings and add ids to them
         $toc = [];

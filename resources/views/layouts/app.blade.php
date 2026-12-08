@@ -15,7 +15,12 @@
     <meta property="og:description" content="{{ $seo['description'] }}">
     <meta property="og:url" content="{{ $seo['canonical'] }}">
     <meta property="og:image" content="{{ $seo['image'] }}">
+    <meta property="og:image:alt" content="{{ $seo['title'] }}">
+    <meta property="og:locale" content="{{ str_replace('-', '_', app()->getLocale() === 'en' ? 'en_US' : app()->getLocale()) }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seo['title'] }}">
+    <meta name="twitter:description" content="{{ $seo['description'] }}">
+    <meta name="twitter:image" content="{{ $seo['image'] }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ site('color_ink') }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
