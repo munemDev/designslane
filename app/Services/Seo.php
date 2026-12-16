@@ -131,12 +131,13 @@ class Seo
             'logo' => array_filter(['@type' => 'ImageObject', 'url' => site_asset(site('logo'))]),
             'image' => site_asset(site('og_image')),
             'email' => site('email'),
-            'telephone' => site('phone'),
-            'address' => $this->postalAddress((string) site('address')),
+            // Phone and address hidden for now
+            // 'telephone' => site('phone'),
+            // 'address' => $this->postalAddress((string) site('address')),
             'contactPoint' => array_filter([
                 '@type' => 'ContactPoint',
                 'contactType' => 'customer service',
-                'telephone' => site('phone'),
+                // 'telephone' => site('phone'),
                 'email' => site('email'),
                 'availableLanguage' => ['English'],
             ]),

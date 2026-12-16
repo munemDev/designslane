@@ -12,8 +12,8 @@
     <div class="container" data-hero>
         <nav aria-label="Breadcrumb"><ol class="crumbs" data-hero-item><li><a href="{{ route('home') }}">Home</a></li><li>Services</li><li><span aria-current="page">{{ $service->title }}</span></li></ol></nav>
         <p class="eyebrow hero__eyebrow" data-hero-item>{{ $service->eyebrow }}</p>
-        <h1 class="hero__title text-balance" id="anim-title" data-hero-item style="max-width:16ch">Animated videos that bring your story to <em>life.</em></h1>
-        <p class="hero__lead" data-hero-item style="max-width:60ch">{{ $service->intro }}</p>
+        <h1 class="hero__title text-balance" id="anim-title" data-hero-item style="max-width:10.64em">Animated videos that bring your story to <em>life.</em></h1>
+        <p class="hero__lead" data-hero-item style="max-width:37.85em">{{ $service->intro }}</p>
         <div class="d-flex flex-wrap gap-2 mt-4" data-hero-item>
             <a class="btn btn-brand btn-lg" href="#pricing">View packages <i class="bi bi-arrow-right"></i></a>
             <a class="btn btn-ghost btn-lg on-dark" href="#types">Explore work</a>

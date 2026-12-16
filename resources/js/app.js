@@ -3,6 +3,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../css/icons.css';
+import 'swiper/css';
 
 import { Collapse, Modal, Offcanvas, Tab } from 'bootstrap';
 import { initHeader } from './modules/header';
@@ -19,6 +20,11 @@ import { initHeroBrief } from './modules/hero-brief';
 window.bootstrap = { Collapse, Modal, Offcanvas, Tab };
 
 const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
+
+// In-page links need real section heights (see content-visibility in _base.scss).
+document.addEventListener('click', (e) => {
+    if (e.target.closest?.('a[href*="#"]')) document.documentElement.classList.add('full-layout');
+}, { capture: true });
 
 ready(() => {
     captureUtm();

@@ -48,3 +48,30 @@ if (! function_exists('img_dims')) {
         return $memo[$file] ? 'width="'.$memo[$file][0].'" height="'.$memo[$file][1].'"' : '';
     }
 }
+
+if (! function_exists('img_srcset')) {
+    /**
+     * srcset="" for a public image that has smaller copies beside it (name-w640.webp, made by
+     * scripts/responsive-images.mjs), so phones don't download desktop-size files. Empty when there are none.
+     */
+    function img_srcset(?string $path): string
+    {
+        if (! $path || preg_match('#^https?://#', $path)) {
+            return '';
+        }
+        $path = ltrim($path, '/');
+        $dot = strrpos($path, '.');
+        $set = [];
+        foreach ([480, 640, 768, 1200, 1600] as $w) {
+            $variant = substr($path, 0, $dot).'-w'.$w.substr($path, $dot);
+            if (is_file(public_path($variant))) {
+                $set[] = asset($variant).' '.$w.'w';
+            }
+        }
+        if (! $set || ! preg_match('/width="(\d+)"/', img_dims($path), $m)) {
+            return '';
+        }
+
+        return 'srcset="'.e(implode(', ', [...$set, asset($path).' '.$m[1].'w'])).'"';
+    }
+}

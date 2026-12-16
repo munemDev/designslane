@@ -7,11 +7,13 @@ export function initVideos() {
         const saveData = navigator.connection && navigator.connection.saveData;
         const setIcon = () => { if (toggle) { toggle.innerHTML = video.paused ? '<i class="bi bi-play-fill"></i>' : '<i class="bi bi-pause-fill"></i>'; toggle.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video'); } };
         if (reduce || saveData) { setIcon(); toggle?.addEventListener('click', () => { loadSrc(video); video.paused ? video.play() : video.pause(); setIcon(); }); return; }
-        loadSrc(video);
-        video.play().catch(() => {});
+        // The poster shows first; the (multi-MB) video starts once everything the page needs has loaded.
+        const start = () => { if (video.dataset.loaded) return; loadSrc(video); video.play().catch(() => {}); };
+        const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600));
+        if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle, { once: true });
         video.addEventListener('play', setIcon);
         video.addEventListener('pause', setIcon);
-        toggle?.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+        toggle?.addEventListener('click', () => { loadSrc(video); video.paused ? video.play() : video.pause(); });
         setIcon();
     });
 

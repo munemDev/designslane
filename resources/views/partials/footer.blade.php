@@ -60,6 +60,7 @@
                     </ul>
                 </nav>
             @endif
+            {{-- Phone and address hidden for now
             <div>
                 <h2 class="footer-label">Say hello</h2>
                 <ul>
@@ -69,6 +70,7 @@
                     @if (site('address_secondary'))<li class="footer-addr">{{ site('address_secondary') }}</li>@endif
                 </ul>
             </div>
+            --}}
         </div>
 
         <div class="footer-bottom">

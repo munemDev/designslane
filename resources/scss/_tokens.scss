@@ -11,8 +11,8 @@ $light: #f5f4f0;
 $warning: #ffb400;
 $body-color: #141a26;
 $body-bg: #fbfaf7;
-$font-family-sans-serif: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-$headings-font-family: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+$font-family-sans-serif: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$headings-font-family: 'Bricolage Grotesque Variable', 'Bricolage Fallback', 'Inter Variable', system-ui, sans-serif;
 $headings-font-weight: 700;
 $border-radius: .5rem;
 $border-radius-sm: .375rem;
@@ -47,7 +47,7 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1180px, xxl: 1320px
 
     --f-display: #{$headings-font-family};
     --f-body: #{$font-family-sans-serif};
-    --f-serif: 'Instrument Serif', Georgia, serif;
+    --f-serif: 'Instrument Serif', 'Instrument Fallback', Georgia, serif;
 
     // Fluid type scale (min @360px → max @1440px)
     --t-xs: .78rem;

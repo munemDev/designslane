@@ -2,7 +2,7 @@ export function initHeader() {
     const header = document.querySelector('.site-header');
     if (!header) return;
 
-    let lastY = window.scrollY;
+    let lastY = 0;
     const onScroll = () => {
         const y = window.scrollY;
         header.classList.toggle('is-scrolled', y > 24);
@@ -12,7 +12,8 @@ export function initHeader() {
         if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
         lastY = y;
     };
-    onScroll();
+    // Next frame, so reading the scroll position doesn't force a layout during startup.
+    requestAnimationFrame(() => { lastY = window.scrollY; onScroll(); });
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // Accessible services dropdown: click / keyboard toggles, hover on fine pointers

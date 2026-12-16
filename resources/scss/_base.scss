@@ -1,3 +1,9 @@
+// System fonts resized to the web fonts' metrics: text keeps the same line breaks and height
+// when the web font arrives, so nothing jumps (CLS).
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 106.39%; ascent-override: 91.05%; descent-override: 22.67%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Fallback'; font-weight: 200 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'); size-adjust: 99.7%; ascent-override: 93.28%; descent-override: 27.08%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Fallback'; font-style: italic; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'); size-adjust: 85.76%; ascent-override: 115.44%; descent-override: 36.15%; line-gap-override: 0%; }
+
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -99,4 +105,10 @@ img, video { max-width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+// Long pages: the browser skips layout and paint of sections far below the screen until they come near.
+// app.js adds .full-layout before any #anchor jump so those land exactly.
+@media screen {
+    html:not(.full-layout) :is(main > section:nth-of-type(n+2), .site-footer) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 }

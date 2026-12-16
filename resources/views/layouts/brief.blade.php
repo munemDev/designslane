@@ -10,6 +10,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="{{ site_asset(site('favicon')) }}" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    @include('partials.font-preload')
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
     @include('partials.brand-vars')
     @foreach ($seo['schemas'] as $schema)

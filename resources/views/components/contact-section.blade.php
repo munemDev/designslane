@@ -9,12 +9,14 @@
                 <p class="text-pretty" style="color: var(--c-muted-on-dark)">{{ $lead }}</p>
                 <ul class="contact-list">
                     <li><span class="ic"><i class="bi bi-envelope" aria-hidden="true"></i></span><span><small>Email</small><a href="mailto:{{ site('email') }}">{{ site('email') }}</a></span></li>
+                    {{-- Phone and address hidden for now
                     @if (site('phone'))
                         <li><span class="ic"><i class="bi bi-telephone" aria-hidden="true"></i></span><span><small>Phone</small><a href="{{ $tel(site('phone')) }}">{{ site('phone') }}</a>@if (site('phone_secondary'))<br><a href="{{ $tel(site('phone_secondary')) }}">{{ site('phone_secondary') }}</a>@endif</span></li>
                     @endif
                     @if (site('address'))
                         <li><span class="ic"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><span><small>Mailing address</small><span>{{ site('address') }}</span>@if (site('address_secondary'))<br><span>{{ site('address_secondary') }}</span>@endif</span></li>
                     @endif
+                    --}}
                 </ul>
                 <p class="mt-4 mb-0 small" style="color: var(--c-muted-on-dark)"><i class="bi bi-clock me-1" aria-hidden="true"></i>{{ site('response_time') }}</p>
             </div>

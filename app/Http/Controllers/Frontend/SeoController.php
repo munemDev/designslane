@@ -69,10 +69,11 @@ class SeoController extends Controller
             $faqs = Faq::query()->group('home')->get();
 
             $out = ["# {$brand}", '', '> '.site('seo_description'), ''];
-            $out[] = "{$brand} is a ".mb_strtolower((string) site('tagline')).'. Contact: '.site('email').', '.site('phone').'.';
-            if (site('address')) {
-                $out[] = 'Address: '.site('address').'.';
-            }
+            $out[] = "{$brand} is a ".mb_strtolower((string) site('tagline')).'. Contact: '.site('email').'.'; // phone hidden for now: .', '.site('phone')
+            // Address hidden for now
+            // if (site('address')) {
+            //     $out[] = 'Address: '.site('address').'.';
+            // }
             $out[] = '';
 
             $out[] = '## Services';

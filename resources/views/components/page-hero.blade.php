@@ -1,7 +1,7 @@
 @props(['eyebrow' => null, 'title', 'lead' => null, 'image' => null, 'visual' => null, 'crumbs' => []])
 <section {{ $attributes->class(['page-hero', 'page-hero--split' => $visual]) }}>
     @if ($image)
-        <div class="page-hero__media" aria-hidden="true"><img src="{{ asset(ltrim($image, '/')) }}" alt="" {!! img_dims($image) !!} fetchpriority="high"></div>
+        <div class="page-hero__media" aria-hidden="true"><img src="{{ asset(ltrim($image, '/')) }}" alt="" {!! img_dims($image) !!} {!! img_srcset($image) !!} sizes="100vw" fetchpriority="high"></div>
     @endif
     <div class="container">
         <div class="page-hero__grid">
@@ -23,7 +23,8 @@
             </div>
             @if ($visual)
                 <div class="page-hero__visual d-none d-lg-block" data-hero-item>
-                    <img src="{{ asset(ltrim($visual, '/')) }}" alt="" width="640" height="480" fetchpriority="high">
+                    {{-- Hidden below lg: lazy keeps phones from downloading it --}}
+                    <img src="{{ asset(ltrim($visual, '/')) }}" {!! img_srcset($visual) !!} sizes="(min-width: 1400px) 560px, 42vw" alt="" width="640" height="480" loading="lazy" decoding="async">
                 </div>
             @endif
         </div>

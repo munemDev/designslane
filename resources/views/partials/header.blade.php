@@ -46,9 +46,11 @@
         </nav>
 
         <div class="header-actions">
+            {{-- Phone hidden for now
             @if ($phone)
                 <a class="header-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><i class="bi bi-telephone" aria-hidden="true"></i>{{ $phone }}</a>
             @endif
+            --}}
             <a class="btn btn-brand btn-sm header-cta" href="{{ route('brief.start') }}">Get Started</a>
             <button class="nav-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
                 <i class="bi bi-list" aria-hidden="true"></i>
@@ -82,7 +84,9 @@
         </ul>
         <div class="mt-auto pt-4 mobile-menu__contact">
             <a class="btn btn-brand w-100 mb-4" href="{{ route('brief.start') }}">Get Started <i class="bi bi-arrow-right"></i></a>
+            {{-- Phone hidden for now
             @if ($phone)<p class="mb-1"><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a></p>@endif
+            --}}
             <p class="mb-0"><a href="mailto:{{ site('email') }}">{{ site('email') }}</a></p>
         </div>
     </div>

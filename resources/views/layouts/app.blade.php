@@ -13,8 +13,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="{{ site_asset(site('favicon')) }}" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('hero-ready')},2500);</script>
+    <script>document.documentElement.classList.add('js');if(location.hash)document.documentElement.classList.add('full-layout');</script>
     @stack('preload')
+    @include('partials.font-preload')
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
     @include('partials.brand-vars')
     @foreach ($seo['schemas'] as $schema)
