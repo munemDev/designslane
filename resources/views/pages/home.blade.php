@@ -50,7 +50,7 @@
         @if ($platforms->isNotEmpty())
             <div class="hero__trust" aria-label="Client ratings">
                 @foreach ($platforms->take(4) as $p)
-                    <a class="hero__badge" href="{{ $p->url }}" target="_blank" rel="noopener" data-hero-trust>
+                    <a class="hero__badge" @if ($p->url) href="{{ $p->url }}" target="_blank" rel="noopener" @endif data-hero-trust>
                         <span class="hero__stars" aria-hidden="true">★★★★★</span>
                         <strong>{{ $p->name }}</strong>
                         <span class="hero__badge-rating">{{ trim(str_ireplace('Rated', '', (string) $p->rating_label)) }}</span>
@@ -231,7 +231,7 @@
             <ul class="rating-strip" aria-label="Ratings on review platforms" data-reveal>
                 @foreach ($platforms as $p)
                     <li>
-                        <a href="{{ $p->url }}" target="_blank" rel="noopener">
+                        <a class="rating-strip__link" @if ($p->url) href="{{ $p->url }}" target="_blank" rel="noopener" @endif>
                             <span class="rating-strip__icon" aria-hidden="true">{{ mb_substr($p->name, 0, 1) }}</span>
                             <span class="rating-strip__text">
                                 <strong>{{ $p->name }}</strong>

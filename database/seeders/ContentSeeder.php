@@ -244,15 +244,16 @@ class ContentSeeder extends Seeder
 
     private function testimonials(): void
     {
+        // Profile URLs are added in the admin panel (Review platforms); without one the badge is not a link.
         $platforms = [
-            ['Google Reviews', 'google', 'https://share.google/FQHuNasj78WBG8oln'],
-            ['Trustpilot', 'trustpilot', 'https://www.trustpilot.com/review/designcentura.com?stars=5'],
-            ['DesignRush', 'designrush', 'https://www.designrush.com/agency/profile/design-centura'],
-            ['TechReviewer', 'techreviewer', 'https://techreviewer.co/companies/design-centura'],
-            ['Reviews.io', 'reviewsio', 'https://www.reviews.io/company-reviews/store/www.designcentura.com'],
+            ['Google Reviews', 'google'],
+            ['Trustpilot', 'trustpilot'],
+            ['DesignRush', 'designrush'],
+            ['TechReviewer', 'techreviewer'],
+            ['Reviews.io', 'reviewsio'],
         ];
-        foreach ($platforms as $i => [$name, $slug, $url]) {
-            ReviewPlatform::query()->updateOrCreate(['slug' => $slug], ['name' => $name, 'url' => $url, 'rating_label' => 'Rated 4.9/5', 'sort' => $i]);
+        foreach ($platforms as $i => [$name, $slug]) {
+            ReviewPlatform::query()->updateOrCreate(['slug' => $slug], ['name' => $name, 'rating_label' => 'Rated 4.9/5', 'sort' => $i]);
         }
 
         foreach ($this->data('reviews') as $i => $r) {
