@@ -40,7 +40,7 @@ test('portfolio filter shows only the chosen category', async ({ page }) => {
     )).toBe(true);
 });
 
-test('homepage pricing tabs switch packages and Buy Now targets the order hand-off', async ({ page }) => {
+test('homepage pricing tabs switch packages and each package has an order link', async ({ page }) => {
     await page.goto('/');
     await page.locator('.price-tabs').first().scrollIntoViewIfNeeded();
     const tabs = page.locator('.price-tabs').first().locator('[role="tab"]');
@@ -50,7 +50,6 @@ test('homepage pricing tabs switch packages and Buy Now targets the order hand-o
     const panel = page.locator('.tab-pane.active').filter({ has: page.locator('a[href*="/order?package="]') }).first();
     const buy = panel.locator('a[href*="/order?package="]').first();
     await expect(buy).toBeVisible();
-    // Do not follow: the hand-off leaves the site for the CRM checkout.
     expect(await buy.getAttribute('href')).toMatch(/\/order\?package=[a-z0-9-]+$/);
 });
 

@@ -42,6 +42,7 @@
     @unless (request()->routeIs('thank-you'))
         @include('partials.stage-modal')
     @endunless
+    @stack('modals')
     @include('partials.chat')
     @stack('scripts')
 </body>

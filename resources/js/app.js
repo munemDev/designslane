@@ -13,6 +13,7 @@ import { initForms, captureUtm } from './modules/forms';
 import { initVideos } from './modules/video';
 import { initSliders } from './modules/sliders';
 import { initPricing } from './modules/pricing';
+import { initOrder } from './modules/order';
 import { initBrief } from './modules/brief';
 import { initReviews } from './modules/reviews';
 import { initHeroBrief } from './modules/hero-brief';
@@ -33,6 +34,7 @@ ready(() => {
     initForms();
     initVideos();
     initPricing();
+    initOrder();
     initReviews();
     initBrief();
     initHeroBrief();

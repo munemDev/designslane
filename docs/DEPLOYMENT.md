@@ -48,7 +48,6 @@ MAIL_FROM_ADDRESS=no-reply@designslane.com
 MAIL_FROM_NAME="Designslane"
 
 LEAD_NOTIFY_EMAIL=<inbox that receives new leads>
-ORDER_CHECKOUT_URL=<CRM checkout URL containing {slug}>
 
 ADMIN_EMAIL=<first admin email>
 ADMIN_PASSWORD=               # leave empty to have one generated and printed once
@@ -184,7 +183,7 @@ php artisan up
 - [ ] All items in `docs/PENDING.md` resolved
 - [ ] `APP_DEBUG=false`, `APP_ENV=production`, `SITE_INDEXABLE=true` (live domain only)
 - [ ] Test email sent and received for the contact form and the logo brief
-- [ ] Buy Now opens the CRM checkout with the right package
+- [ ] "Start now" opens the order popup with the right package, and a test order arrives by email
 - [ ] `/sitemap.xml` submitted in Google Search Console
 - [ ] Old domain URLs (`*.php`) return 301 to the new pages
 - [ ] Queue worker running (`supervisorctl status`) and cron installed

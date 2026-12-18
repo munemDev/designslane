@@ -130,6 +130,22 @@
     &.is-chosen { box-shadow: 0 0 0 4px rgba(var(--c-primary-rgb), .25); }
 }
 
+// Order popup ("Start now" on a package)
+.order-modal {
+    .modal-dialog { max-width: 520px; padding: .75rem; }
+    .modal-content { position: relative; border: 0; border-radius: 28px; padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 2.25rem); background: #fff; color: var(--c-text); box-shadow: 0 40px 90px -30px rgba(11,18,32,.55); }
+    &__close { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 1; }
+    &__title { font-family: var(--f-display); font-size: clamp(1.45rem, 1.15rem + 1.3vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--c-ink); margin: 0 2rem 1rem 0;
+        em { font-family: var(--f-serif); font-weight: 400; color: var(--c-primary); }
+    }
+    &__package { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding: .8rem 1rem; border-radius: 14px; background: rgba(var(--c-primary-rgb), .07); color: var(--c-ink); font-weight: 600; }
+    textarea.form-control { min-height: 84px; }
+    &__done { text-align: center; padding: 1rem 0; outline: 0;
+        > i { font-size: 3rem; line-height: 1; color: #138a5b; display: block; margin-bottom: 1rem; }
+        .order-modal__title { margin-right: 0; }
+    }
+}
+
 .hero__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; margin-top: clamp(1.25rem, 3vh, 1.75rem); }
 .hero__links-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.45); }
 .hero__link { color: #fff; font-weight: 600; font-size: .95rem; display: inline-flex; align-items: center; gap: .4rem; padding-bottom: .15rem;

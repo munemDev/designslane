@@ -3,7 +3,7 @@
 Marketing website for **Designslane**: logo design, branding, websites, animation and social creative. It includes a multi-step logo brief (the "logo maker"), database-driven packages and lead capture.
 
 - **Stack:** Laravel 13 (PHP 8.3+), Blade, MySQL 8 (SQLite works locally), Bootstrap 5.3 + SCSS, vanilla ES modules, GSAP, Swiper, Vite.
-- **Checkout:** not part of this app. Buy Now redirects to the CRM checkout configured in `ORDER_CHECKOUT_URL`.
+- **Orders:** "Start now" opens an order popup that saves a package lead (Admin → Leads) and sends the usual emails. No online payment.
 
 ## Quick start (local)
 

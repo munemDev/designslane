@@ -32,7 +32,8 @@ class SeoController extends Controller
             Service::query()->active()->get()->each(fn ($s) => $urls->push(['loc' => $s->url(), 'priority' => '0.9', 'lastmod' => $s->updated_at]));
             Page::query()->where('is_active', true)->get()->each(fn ($p) => $urls->push(['loc' => route('legal', $p->slug), 'priority' => '0.3', 'lastmod' => $p->updated_at]));
 
-            return view('seo.sitemap', ['urls' => $urls])->render();
+            // The XML line can't live in the view: servers with short_open_tag on read it as PHP.
+            return '<?xml version="1.0" encoding="UTF-8"?>'."\n".view('seo.sitemap', ['urls' => $urls])->render();
         });
 
         return response($xml, 200, ['Content-Type' => 'application/xml']);

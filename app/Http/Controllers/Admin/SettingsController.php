@@ -27,7 +27,6 @@ class SettingsController extends Controller
                 };
             }
         }
-        $rules['order_checkout_url'][] = 'regex:#^https?://#';
         $rules['whatsapp'][] = 'regex:/^\d{6,20}$/';
         $rules['currency'][] = 'regex:/^[A-Za-z]{3}$/';
 

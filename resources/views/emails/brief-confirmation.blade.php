@@ -8,11 +8,7 @@ You skipped a few creative questions — no problem. We’ll ask anything we sti
 @endif
 
 @if ($brief->package)
-You selected the **{{ $brief->package->category?->name }} {{ $brief->package->name }}** package ({{ $brief->package->formattedPrice() }}).
-
-<x-mail::button :url="$brief->package->orderUrl()">
-Continue to checkout
-</x-mail::button>
+You selected the **{{ $brief->package->category?->name }} {{ $brief->package->name }}** package ({{ $brief->package->formattedPrice() }}). We’ll confirm the details when we contact you.
 @else
 <x-mail::button :url="route('pricing')">
 View packages

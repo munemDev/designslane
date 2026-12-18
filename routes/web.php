@@ -30,7 +30,7 @@ Route::post('/logo-maker', [Frontend\BriefController::class, 'create'])->middlew
 // Old multi-step URLs (bookmarks, emails) land on the new brief.
 Route::get('/logo-maker/{any}', fn () => redirect()->route('brief.start'))->where('any', '.*');
 
-// Buy Now → existing CRM checkout (owner decision: no local checkout)
+// Direct order links → pricing page with the order popup open
 Route::get('/order/{slug?}', [Frontend\OrderController::class, 'redirect'])->name('order');
 
 // Blog lives on WordPress

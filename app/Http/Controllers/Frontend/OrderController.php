@@ -7,8 +7,8 @@ use App\Models\Package;
 use Illuminate\Http\Request;
 
 /**
- * Buy Now hand-off. Checkout and payment live in the existing CRM (owner decision),
- * so this validates the package server-side and redirects to the configured checkout URL.
+ * "Start now" opens the order popup on the page itself. Direct /order links (old links, no JavaScript,
+ * new tab) come here and continue on the pricing page, which opens the popup for that package.
  */
 class OrderController extends Controller
 {
@@ -21,8 +21,6 @@ class OrderController extends Controller
             return redirect()->route('pricing')->with('pricing_notice', 'That package is no longer available. Please choose another package below.');
         }
 
-        $url = str_replace('{slug}', rawurlencode($package->slug), (string) site('order_checkout_url'));
-
-        return redirect()->away($url);
+        return redirect()->route('pricing', ['order' => $package->slug]);
     }
 }

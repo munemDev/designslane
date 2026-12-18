@@ -61,7 +61,7 @@ class Settings
             str_starts_with($key, 'social_') => 'social',
             str_starts_with($key, 'seo_') || $key === 'og_image' => 'seo',
             in_array($key, ['email', 'phone', 'phone_secondary', 'whatsapp', 'address', 'address_secondary', 'response_time', 'lead_notify_email'], true) => 'contact',
-            in_array($key, ['order_checkout_url', 'blog_url', 'zopim_key', 'gtm_id', 'meta_pixel_id', 'currency'], true) => 'integrations',
+            in_array($key, ['blog_url', 'zopim_key', 'gtm_id', 'meta_pixel_id', 'currency'], true) => 'integrations',
             default => 'brand',
         };
     }
@@ -102,7 +102,6 @@ class Settings
             ],
             'integrations' => [
                 'currency' => ['Currency code', 'text'],
-                'order_checkout_url' => ['Checkout URL template', 'text', 'Buy Now redirects here; {slug} is replaced by the package slug'],
                 'blog_url' => ['Blog URL', 'url'],
                 'zopim_key' => ['Zendesk/Zopim chat key', 'text', 'Leave empty to disable live chat'],
                 'gtm_id' => ['Google Tag Manager ID', 'text'],

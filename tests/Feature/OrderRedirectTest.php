@@ -15,13 +15,13 @@ class OrderRedirectTest extends TestCase
 
     protected $seed = true;
 
-    public function test_buy_now_hands_off_to_the_crm_checkout_with_the_package_slug(): void
+    public function test_direct_order_links_open_the_package_on_the_pricing_page(): void
     {
-        config(['site.order_checkout_url' => 'https://crm.example.test/order?package={slug}']);
         $package = Package::query()->available()->firstOrFail();
 
         $this->get('/order?package='.$package->slug)
-            ->assertRedirect('https://crm.example.test/order?package='.$package->slug);
+            ->assertRedirect(route('pricing', ['order' => $package->slug]));
+        $this->get('/pricing?order='.$package->slug)->assertOk()->assertSee('data-order="'.$package->slug.'"', false)->assertSee('id="orderModal"', false);
     }
 
     public function test_unknown_or_inactive_packages_go_back_to_pricing(): void

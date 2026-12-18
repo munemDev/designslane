@@ -18,7 +18,7 @@ class LeadReceived extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'New lead: '.$this->lead->name.' — '.$this->lead->project_type, replyTo: [new \Illuminate\Mail\Mailables\Address($this->lead->email, $this->lead->name)]);
+        return new Envelope(subject: ($this->lead->type === 'package' ? 'New order: ' : 'New lead: ').$this->lead->name.' — '.$this->lead->subject(), replyTo: [new \Illuminate\Mail\Mailables\Address($this->lead->email, $this->lead->name)]);
     }
 
     public function content(): Content

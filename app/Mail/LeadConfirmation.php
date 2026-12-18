@@ -18,7 +18,7 @@ class LeadConfirmation extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'We received your project brief — '.site('brand_name'));
+        return new Envelope(subject: ($this->lead->type === 'package' ? 'We received your order — ' : 'We received your project brief — ').site('brand_name'));
     }
 
     public function content(): Content

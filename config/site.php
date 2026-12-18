@@ -38,7 +38,6 @@ return [
 
     // Commerce & integrations
     'currency' => env('SITE_CURRENCY', 'USD'),
-    'order_checkout_url' => env('ORDER_CHECKOUT_URL', 'https://www.designcentura.com/order?package={slug}'),
     'blog_url' => env('BLOG_URL', 'https://www.designslane.com/blog/'),
     'lead_notify_email' => env('LEAD_NOTIFY_EMAIL', env('SITE_EMAIL', 'info@designslane.com')),
     'zopim_key' => env('ZOPIM_KEY', ''),

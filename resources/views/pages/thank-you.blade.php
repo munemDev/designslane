@@ -9,9 +9,8 @@
             <div class="cta-band mb-5" data-reveal>
                 <p class="eyebrow on-dark" style="color:rgba(255,255,255,.8)">Your selected package</p>
                 <h2>{{ $brief->package->category?->name }} — {{ $brief->package->name }} <em>{{ $brief->package->formattedPrice() }}</em></h2>
-                <p>Complete your order on our secure checkout. Your brief is already attached to your details.</p>
+                <p>We have your package choice and your brief. Our team will contact you to confirm the details.</p>
                 <div class="d-flex flex-wrap gap-2 mt-3 position-relative" style="z-index:1">
-                    <a class="btn btn-light-solid btn-lg" href="{{ $brief->package->orderUrl() }}" rel="nofollow">Continue to checkout <i class="bi bi-lock"></i></a>
                     <a class="btn btn-ghost btn-lg on-dark" href="{{ route('pricing') }}">Compare packages</a>
                 </div>
             </div>

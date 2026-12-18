@@ -34,6 +34,12 @@ class Package extends Model
         return $symbol.(fmod($amount, 1.0) === 0.0 ? number_format($amount) : number_format($amount, 2));
     }
 
+    /** "Logo Design Bronze": category and tier, as shown on orders and emails. */
+    public function label(): string
+    {
+        return trim($this->category?->name.' '.$this->name);
+    }
+
     public function orderUrl(): string
     {
         return route('order', ['package' => $this->slug]);

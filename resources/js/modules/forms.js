@@ -43,6 +43,7 @@ export function initForms() {
                     form.reset();
                     form.classList.remove('was-validated');
                     captureUtm();
+                    form.dispatchEvent(new CustomEvent('ajax-form:success', { detail: { message: data.message } }));
                 } else if (res.status === 422 && data.errors) {
                     showErrors(form, data.errors);
                     showAlert(alertBox, 'error', 'Please check the highlighted fields.');

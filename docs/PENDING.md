@@ -9,7 +9,6 @@ These are the credentials and owner decisions the site still needs. Nothing here
 | Production database (MySQL) credentials | `.env` `DB_*` | |
 | SMTP / transactional mail provider | `.env` `MAIL_*` | Needed for lead alerts and customer confirmations. Locally, mail is written to `storage/logs`. |
 | Inbox for new-lead alerts | `LEAD_NOTIFY_EMAIL` | Defaults to `info@designslane.com` |
-| **CRM checkout URL** | `ORDER_CHECKOUT_URL` | Must contain `{slug}`. Package slugs in the database must match the CRM's package IDs. The local `.env` still points to the old CRM URL on designcentura.com. |
 | First admin email | `ADMIN_EMAIL` (+ optional `ADMIN_PASSWORD`) | |
 | Live chat key (optional) | `ZOPIM_KEY` | Chat stays off while this is empty |
 | Google Tag Manager / Meta Pixel (optional) | `GTM_ID`, `META_PIXEL_ID` | Not loaded while empty |
@@ -34,5 +33,5 @@ These are the credentials and owner decisions the site still needs. Nothing here
 
 ## Not built, by decision
 
-- On-site checkout and payments. These are handled by the existing CRM.
+- Online payment. Package orders are saved as leads and followed up by the team.
 - Admin panel. Paused at the owner's request. Controllers and views exist but were not finished or tested, so the admin should not be used in production until that work is resumed. Content can be changed in the seed files (`database/data/*.json`, `ContentSeeder.php`) or in the database.

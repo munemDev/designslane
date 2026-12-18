@@ -74,13 +74,17 @@ export function initHeroBrief() {
 
     // On arrival: every page until answered.
     if (getChoice()) return;
-    setTimeout(() => {
+    const ask = () => {
         if (getChoice() || modalEl.classList.contains('show')) return;
+        // Someone already ordering a package isn't interrupted: ask once they close the order form.
+        const order = document.querySelector('[data-order-modal].show');
+        if (order) { order.addEventListener('hidden.bs.modal', ask, { once: true }); return; }
         // Close the mobile menu or another dialog first, so the question is never stacked behind them.
         document.querySelectorAll('.modal.show, .offcanvas.show').forEach((el) => {
             const C = el.classList.contains('modal') ? window.bootstrap.Modal : window.bootstrap.Offcanvas;
             C.getInstance(el)?.hide();
         });
         modal.show();
-    }, OPEN_DELAY);
+    };
+    setTimeout(ask, OPEN_DELAY);
 }

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\LeadConfirmation;
 use App\Mail\LeadReceived;
 use App\Models\Lead;
+use App\Models\Package;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -92,6 +93,45 @@ class LeadSubmissionTest extends TestCase
     {
         $this->postJson('/leads', $this->payload(['package_slug' => 'made-up-package']))
             ->assertJsonValidationErrors('package_slug');
+    }
+
+    private function order(array $overrides = []): array
+    {
+        return array_merge([
+            'type' => 'package',
+            'package_slug' => Package::query()->available()->firstOrFail()->slug,
+            'name' => 'Jane Tester',
+            'email' => 'jane@example.com',
+            'phone' => '+1 555 123 4567',
+            'website' => '',
+            '_started' => encrypt(now()->subSeconds(30)->timestamp),
+        ], $overrides);
+    }
+
+    public function test_package_order_needs_only_contact_details(): void
+    {
+        Mail::fake();
+        $package = Package::query()->available()->firstOrFail();
+
+        $response = $this->postJson('/leads', $this->order())->assertOk();
+        $this->assertStringContainsString($package->label(), $response->json('message'));
+
+        $lead = Lead::query()->sole();
+        $this->assertSame(['package', 'new', $package->slug], [$lead->type, $lead->status, $lead->package_slug]);
+
+        Mail::assertQueued(LeadReceived::class, fn ($m) => str_contains($m->envelope()->subject, 'New order') && str_contains($m->render(), $package->label()));
+        Mail::assertQueued(LeadConfirmation::class, fn ($m) => str_contains($m->render(), 'No payment has been taken'));
+    }
+
+    public function test_package_order_requires_an_available_package(): void
+    {
+        $this->postJson('/leads', $this->order(['package_slug' => '']))->assertJsonValidationErrors('package_slug');
+
+        $order = $this->order();
+        Package::query()->where('slug', $order['package_slug'])->update(['is_active' => false]);
+        $this->postJson('/leads', $order)->assertJsonValidationErrors('package_slug');
+
+        $this->assertDatabaseCount('leads', 0);
     }
 
     public function test_lead_endpoint_is_rate_limited(): void

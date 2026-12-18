@@ -1,4 +1,9 @@
 @props(['package'])
+@once
+    @push('modals')
+        @include('partials.order-modal')
+    @endpush
+@endonce
 @php
     $features = $package->features;
     $long = $features->count() > 8;
@@ -15,7 +20,7 @@
         <h3 class="price-card__name" id="pkg-{{ $package->slug }}"><span class="price-card__dot" aria-hidden="true"></span>{{ $package->name }}</h3>
         <p class="price-card__price"><sup>{{ trim($pm[1] ?? '') }}</sup>{{ $pm[2] ?? $package->formattedPrice() }}<small>{{ $package->currency }}</small></p>
         @if ($package->tagline)<p class="price-card__tagline">{{ $package->tagline }}</p>@endif
-        <a class="btn price-card__cta" href="{{ $package->orderUrl() }}" rel="nofollow" aria-label="Buy {{ $package->category?->name }} {{ $package->name }} for {{ $package->formattedPrice() }}">Start now <i class="bi bi-arrow-right"></i></a>
+        <a class="btn price-card__cta" href="{{ $package->orderUrl() }}" rel="nofollow" data-order="{{ $package->slug }}" data-order-name="{{ $package->label() }}" data-order-price="{{ $package->formattedPrice() }}" aria-label="Buy {{ $package->category?->name }} {{ $package->name }} for {{ $package->formattedPrice() }}">Start now <i class="bi bi-arrow-right"></i></a>
         <ul class="price-card__assure">
             <li><i class="bi bi-shield-check" aria-hidden="true"></i> 100% ownership</li>
             <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Unlimited revisions</li>
@@ -52,6 +57,6 @@
     @if ($long)
         <button type="button" class="price-card__more" data-features-toggle aria-controls="{{ $listId }}" aria-expanded="false" data-label="+ {{ $features->count() - 8 }} more {{ \Illuminate\Support\Str::plural('feature', $features->count() - 8) }}">+ {{ $features->count() - 8 }} more {{ \Illuminate\Support\Str::plural('feature', $features->count() - 8) }}</button>
     @endif
-    <a class="btn price-card__cta" href="{{ $package->orderUrl() }}" rel="nofollow" aria-label="Buy {{ $package->category?->name }} {{ $package->name }} for {{ $package->formattedPrice() }}">Start now <i class="bi bi-arrow-right"></i></a>
+    <a class="btn price-card__cta" href="{{ $package->orderUrl() }}" rel="nofollow" data-order="{{ $package->slug }}" data-order-name="{{ $package->label() }}" data-order-price="{{ $package->formattedPrice() }}" aria-label="Buy {{ $package->category?->name }} {{ $package->name }} for {{ $package->formattedPrice() }}">Start now <i class="bi bi-arrow-right"></i></a>
 </article>
 @endif
